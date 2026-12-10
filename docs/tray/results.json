@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-10",
+  "scope": "incoming-part ID inspection in registered simulated transport trays; no hardware or industrial validation",
+  "barrier_counts": {
+    "easy": 2,
+    "medium": 4,
+    "hard": 8,
+    "sealed": 9
+  },
+  "geometry": "known static boxes; modest seeded heights/gaps; same synthetic font/fixture family",
+  "dashboard_budget": {
+    "max_observations": 4,
+    "required_distinct_matching_views": 2
+  },
+  "robot_comparison_budget": {
+    "max_observations": 3,
+    "required_distinct_matching_views": 2
+  },
+  "learning": "offline supervised CPU PyTorch; frozen NumPy inference during inspection; OCR remains OpenCV HOG/SVM",
+  "model_sha256": "88df7d6a5be81d4b2fef4c0f9f3b28a5931a522664eb590ca4bd3e90be679b6d",
+  "prior_model_sha256": "a4ae1a75fb4ad7cb04ac998b4df489f66e913a34bb4d79c38204fcb5cc26d831",
+  "collection": {
+    "scenes": 9,
+    "attempted_goals": 72,
+    "actual_captures": 63,
+    "unobserved_planning_failures": 9,
+    "new_train_validation_test": [
+      21,
+      21,
+      21
+    ],
+    "new_split_positive_proxy_counts": [
+      5,
+      5,
+      5
+    ]
+  },
+  "fit": {
+    "train_samples": 63,
+    "train_groups": 9,
+    "validation_samples": 42,
+    "validation_groups": 6,
+    "test_samples": 21,
+    "test_groups": 3,
+    "historical_test_used": false,
+    "label": "exact frozen OCR transcription with registered ROI inset 8"
+  },
+  "classification": {
+    "new_correct": 21,
+    "prior_correct": 21,
+    "test_samples": 21,
+    "proxy_positives": 5,
+    "always_unreadable_correct": 16,
+    "neural_improvement_demonstrated": false,
+    "score_calibrated": false
+  },
+  "robot_comparison": {
+    "episodes": 15,
+    "case_groups": 3,
+    "policies": 5,
+    "all_evidence_audits_passed": true,
+    "matched_initial_states": true,
+    "adaptive_correct_definitive_per_policy": "2/3 plus 1/3 expected sealed escalation",
+    "fixed_correct_definitive_per_policy": "1/3 plus 2/3 escalation",
+    "neural_advantage_over_geometry_demonstrated": false,
+    "learned_selected_utility_counts": {
+      "neural": 3,
+      "geometry_fallback": 1
+    },
+    "prior_selected_utility_counts": {
+      "neural": 2,
+      "geometry_fallback": 2
+    }
+  },
+  "browser": {
+    "checks_passed": 4,
+    "camera_stream_advanced": true,
+    "outcomes": [
+      "ACCEPT",
+      "ACCEPT",
+      "REJECT",
+      "ESCALATE"
+    ],
+    "javascript_errors": 0,
+    "owned_stopping_checked": 2
+  },
+  "local_checks": {
+    "unit_interface_tests_passed": 158,
+    "shell_syntax": true,
+    "python_compilation": true,
+    "colcon_build": true,
+    "original_text_simulator_regressions_passed": "5/5"
+  },
+  "retained_development_failure": {
+    "artifact": "outputs/tray-hard-probe-20261210-01",
+    "outcome": "ESCALATE",
+    "observations": 4,
+    "cause": "registered crop boundary fragments; inset 8 selected on development seed42 before new collection"
+  },
+  "retained_browser_failures": [
+    "outputs/tray-dashboard-sealed-20261210-01",
+    "outputs/tray-dashboard-sealed-20261210-02"
+  ],
+  "browser_fix": "display timestamp zero as valid; wait for camera clock to advance across simulator startup",
+  "limits": [
+    "three test scene groups",
+    "same font and registered geometry family",
+    "unknown obstacle understanding absent",
+    "uncalibrated readability proxy",
+    "no online updates or RL",
+    "no CUDA acceleration",
+    "no real images or robot hardware",
+    "single-run latency excludes startup",
+    "no claimed production readiness"
+  ]
+}

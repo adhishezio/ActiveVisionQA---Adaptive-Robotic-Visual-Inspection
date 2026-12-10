@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-10",
+  "use_case": "incoming-part ID verification in a reusable transport tray",
+  "curriculum": [
+    "tray_easy",
+    "tray_hard",
+    "tray_sealed"
+  ],
+  "counts": [
+    3,
+    3,
+    3
+  ],
+  "seed": 20261212,
+  "supervision": "new actual Gazebo captures, frozen OCR exact transcription proxy",
+  "learning": "offline supervised PyTorch; no online updates or RL",
+  "historical_reuse": "original dataset train/validation only; all historical test rows excluded",
+  "network": "same 6-16-8-1 MLP, Adam/BCE, 600 epochs, validation checkpoint selection",
+  "test_policy": "freeze model before new tray test evaluation; retain all errors/abstentions",
+  "benchmark": [
+    "sequence_overhead",
+    "sequence_side",
+    "geometric",
+    "learned"
+  ],
+  "safety": "known registered boxes, plan-only previews and fresh MoveIt execution; no hardware",
+  "development_fix": {
+    "registered_roi_inset_px": 8,
+    "selected_before_new_capture": true,
+    "development_evidence": "hard tray seed42, blocked first crop stays unreadable; three visible crops recover exact text"
+  },
+  "historical_target_derivation": "redecode observed train/validation crops with the same registered ROI inset; never historical test"
+}

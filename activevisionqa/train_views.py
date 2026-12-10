@@ -29,11 +29,56 @@ def binary_metrics(labels, scores) -> dict:
         'brier_score':float(((p-y)**2).mean()),'threshold':.5,'score_calibrated':False}
 
 
-def train(dataset: Path, output: Path, seed=20261210, epochs=600) -> dict:
+def merge_training_rows(primary: list[dict], bootstrap: list[dict]) -> list[dict]:
+    """Reuse historical train/validation only, reserving the new test groups."""
+    if {r['part_id'] for r in primary}.intersection(r['part_id'] for r in bootstrap):
+        raise ValueError('Historical and new scene groups overlap')
+    return primary+[r for r in bootstrap if r['split'] in ('train','validation')]
+
+
+def relabel_historical(rows: list[dict], dataset: Path, ocr_model: Path, inset: int) -> list[dict]:
+    """Derive consistent targets from observed train/validation pixels only.
+
+    Original manifests/events/images remain unchanged. Historical test images
+    are not decoded or included in fitting.
+    """
+    import cv2
+    from .ocr import LineRecognizer
+    from .markings import inset_registered_roi
+    recognizer=LineRecognizer.load(ocr_model)
+    result=[]
+    for row in rows:
+        if row['split'] not in ('train','validation'):
+            continue
+        image=cv2.imread(str(dataset/row['capture_directory']/row['roi']))
+        if image is None:
+            raise ValueError('Historical crop missing')
+        prediction=recognizer.recognize(inset_registered_roi(image,inset))
+        result.append({**row,'observed_text':prediction.text,'label':int(prediction.text==row['surface_text'])})
+    return result
+
+
+def train(dataset: Path, output: Path, seed=20261210, epochs=600, bootstrap: Path | None=None,
+          bootstrap_ocr_model: Path | None=None, bootstrap_inset: int=0) -> dict:
     """Fit on train only, select checkpoint on validation, evaluate test once."""
     import torch
     from torch import nn
+    if bootstrap_ocr_model is not None and bootstrap is None:
+        raise ValueError('Historical target derivation requires a bootstrap dataset')
+    if type(bootstrap_inset) is not int or not 0<=bootstrap_inset<=12:
+        raise ValueError('Bootstrap ROI inset must be in [0,12] pixels')
     rows,provenance=read_samples(dataset)
+    bootstrap_provenance=None
+    if bootstrap is not None:
+        historical,bootstrap_provenance=read_samples(bootstrap)
+        if bootstrap_ocr_model is not None:
+            historical=relabel_historical(historical,bootstrap,bootstrap_ocr_model,bootstrap_inset)
+            bootstrap_provenance={**bootstrap_provenance,'target_derivation':{
+                'split_policy':'train/validation only; historical test excluded',
+                'registered_roi_inset_px':bootstrap_inset,
+                'ocr_metadata_sha256':file_sha256(bootstrap_ocr_model/'model.json'),
+                'original_files_modified':False}}
+        rows=merge_training_rows(rows,historical)
     groups={split:[r for r in rows if r['split']==split] for split in ('train','validation','test')}
     if any(len(part)<4 for part in groups.values()):
         raise ValueError('Each split needs at least four actual captures')
@@ -81,6 +126,8 @@ def train(dataset: Path, output: Path, seed=20261210, epochs=600) -> dict:
         'architecture':'6-16-8-1 ReLU MLP','loss':'BCEWithLogitsLoss','optimizer':'Adam',
         'label_definition':'frozen_ocr_exact_surface_transcription','score_calibrated':False,
         'dataset_plan_sha256':provenance['plan_sha256'],'dataset_samples_sha256':provenance['samples_sha256'],
+        'use_case':json.loads((dataset/'plan.json').read_text()).get('use_case','diagnostic'),
+        'bootstrap_provenance':bootstrap_provenance,
         'source_sha256':{name:file_sha256(Path(__file__).parent/name) for name in ('train_views.py','learned_views.py','view_data.py')},
         'groups':{name:sorted({r['part_id'] for r in part}) for name,part in groups.items()}}}
     exported=ViewModel(data)
@@ -113,8 +160,13 @@ def main(argv=None):
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--seed',type=int,default=20261210)
     parser.add_argument('--epochs',type=int,default=600)
+    parser.add_argument('--bootstrap-dataset',type=Path,
+                        help='Reuse this historical dataset train/validation only; never its test rows')
+    parser.add_argument('--bootstrap-ocr-model',type=Path,help='Recompute historical train/validation proxy targets')
+    parser.add_argument('--bootstrap-inset',type=int,default=0)
     args=parser.parse_args(argv)
-    print(json.dumps(train(args.dataset,args.output,args.seed,args.epochs),indent=2))
+    print(json.dumps(train(args.dataset,args.output,args.seed,args.epochs,args.bootstrap_dataset,
+                           args.bootstrap_ocr_model,args.bootstrap_inset),indent=2))
     return 0
 
 

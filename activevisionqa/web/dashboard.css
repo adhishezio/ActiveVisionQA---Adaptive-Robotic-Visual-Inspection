@@ -103,7 +103,7 @@ label:not(.check) {
   margin:28px 0 9px;
   color:#c1cedb;
 }
-select {
+select, input[type="number"] {
   width:100%;
   padding:11px 8px;
   border:1px solid #3b4857;
@@ -167,6 +167,21 @@ button:disabled {
 }
 .hidden {
   display:none!important;
+}
+.layout-panel {
+  background:#141c26;
+  border:1px solid var(--line);
+  border-radius:9px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+#layout-map {
+  width:100%;
+  height:auto;
+  display:block;
+}
+.layout-panel > p {
+  margin:0 20px 15px;
 }
 #control-error {
   color:#ffb1a3;

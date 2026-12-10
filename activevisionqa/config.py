@@ -19,6 +19,8 @@ POLICY_FIELDS = ("max_views", "selection_policy", "max_episode_seconds", "max_ca
 
 @dataclass(frozen=True)
 class Config:
+    scene_seed: int = 42
+    roi_inset_px: int = 0
     candidate_mode: str = "fixed"
     candidate_radius_m: float = .34
     sequence_order: tuple[int, ...] = ()
@@ -68,6 +70,10 @@ class Config:
     workspace_max: tuple[float, float, float] = (0.85, 0.80, 1.00)
 
     def __post_init__(self) -> None:
+        if type(self.scene_seed) is not int or not 0 <= self.scene_seed < 2**31:
+            raise ValueError('scene_seed must be a nonnegative 31-bit integer')
+        if type(self.roi_inset_px) is not int or not 0<=self.roi_inset_px<=12:
+            raise ValueError('roi_inset_px must be an integer in [0,12] canonical ROI pixels')
         if self.selection_policy not in ("sequence", "next_best_view"):
             raise ValueError("selection_policy must be sequence or next_best_view")
         if self.candidate_mode not in ("fixed", "hemisphere"):

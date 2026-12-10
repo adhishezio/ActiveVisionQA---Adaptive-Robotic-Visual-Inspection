@@ -94,3 +94,14 @@ def rectify_text_roi(image: np.ndarray, corners: np.ndarray) -> np.ndarray:
     destination = np.array([[0, 0], [479, 0], [479, 191], [0, 191]], np.float32)
     homography = cv2.getPerspectiveTransform(np.asarray(corners, np.float32), destination)
     return cv2.warpPerspective(image, homography, (480, 192))
+
+
+def inset_registered_roi(image: np.ndarray, pixels: int) -> np.ndarray:
+    """Trim only the known blank margin of the canonical synthetic label ROI.
+
+    This is specific to the registered fixture/font layout. It does not erase
+    interior occlusion, repair characters, or support arbitrary real labels.
+    """
+    if type(pixels) is not int or not 0<=pixels<=12 or image.shape[:2]!=(192,480):
+        raise ValueError('Inset requires the canonical ROI and 0..12 integer pixels')
+    return image[pixels:-pixels,pixels:-pixels] if pixels else image

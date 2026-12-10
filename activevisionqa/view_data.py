@@ -62,6 +62,29 @@ def make_view_plan(seed: int, counts=(6, 3, 3)) -> dict:
             'unobserved_candidate_outcomes':'unknown','planning_failure_is_negative_label':False}
 
 
+def make_tray_plan(seed: int, counts=(3,3,3)) -> dict:
+    """Freeze a tray curriculum with independent layout seeds in each split."""
+    from .tray import tray_boxes, tray_profile
+    plan=make_view_plan(seed,counts)
+    levels=('tray_easy','tray_hard','tray_sealed')
+    for index,case in enumerate(plan['cases']):
+        level=levels[int(case['case_id'].split('_')[-1]) % len(levels)]
+        original=Config.from_dict(case['config'])
+        layout_seed=(seed+1009*index) % (2**31)
+        config=tray_profile(original,level,layout_seed)
+        # Keep independently generated part IDs; labels remain supervision only.
+        config=replace(config,surface_text=original.surface_text,
+            extra_boxes=tuple(tuple(box['position']+box['size']) for box in tray_boxes(level,config.target,layout_seed)))
+        goals=config.viewpoints()
+        positions=tuple(goals[j].camera_pose.position for j in (0,1,2,3,4,8,10,17))
+        capture=replace(config,candidate_mode='fixed',camera_positions=positions,max_views=8,min_confirmations=1)
+        case.update(config=config.to_dict(),capture_config=capture.to_dict(),
+                    part_id=f'tray_{seed}_part_{index:04d}',difficulty=level,layout_seed=layout_seed)
+    plan.update(use_case='incoming_part_ID_in_transport_tray',curriculum=list(levels),
+                scope='seeded tray curriculum; frozen OCR proxy labels, simulated registered geometry')
+    return plan
+
+
 def load_plan(path: Path) -> dict:
     """Check schema, identities, split isolation and validated workcell geometry."""
     plan = json.loads(path.read_text())
@@ -100,6 +123,11 @@ def capture_scene(case: dict, directory: Path, ocr_model: Path) -> int:
                 'split':case['split'],'simulation_only':True,'backend':'gazebo_moveit'}) as recorder:
             try:
                 backend = RosBackend(config,'custom')
+                info=backend.camera_info
+                if any(abs(value)>1e-10 for value in info.d):
+                    raise ValueError('Exploration requires the registered distortion-free camera')
+                recorder.write_json('camera_info.json',{'frame_id':info.header.frame_id,'k':list(info.k),
+                    'd':list(info.d),'width':info.width,'height':info.height,'distortion_model':info.distortion_model})
                 recognizer = LineRecognizer.load(ocr_model)
                 inspector = TextInspector(config,recognizer,list(backend.camera_info.k))
                 recorder.write_json('ocr_model.json',recognizer.metadata)
@@ -253,6 +281,7 @@ def main(argv=None):
     plan=sub.add_parser('plan')
     plan.add_argument('--seed',type=int,default=20261210)
     plan.add_argument('--counts',type=int,nargs=3,default=[6,3,3])
+    plan.add_argument('--use-case',choices=('diagnostic','tray'),default='diagnostic')
     plan.add_argument('--output',type=Path,required=True)
     for name in ('collect','capture'):
         child=sub.add_parser(name)
@@ -263,7 +292,8 @@ def main(argv=None):
             child.add_argument('--case',required=True)
     args=parser.parse_args(argv)
     if args.command=='plan':
-        write_json(args.output,make_view_plan(args.seed,tuple(args.counts)))
+        factory=make_tray_plan if args.use_case=='tray' else make_view_plan
+        write_json(args.output,factory(args.seed,tuple(args.counts)))
         return 0
     if args.command=='collect':
         return collect(args.plan,args.output,args.ocr_model)

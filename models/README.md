@@ -1,4 +1,45 @@
-# View selector v1
+# View-ranking model cards
+
+## Transport-tray view selector
+
+`tray_view_selector_v1.json` is the current tray-demo ranker. It uses the same
+257-parameter 6-16-8-1 ReLU network and CPU PyTorch training as the original
+model. NumPy runs the exported weights during inspection. No online updates,
+reinforcement learning, pretrained network or external training data are used.
+
+The new collection contains 63 actual Gazebo captures across nine seeded
+easy/hard/sealed tray scenes: 21 train, 21 validation and 21 test. Historical
+train/validation captures are reused after deriving consistent OCR targets
+with the tray profile's eight-pixel registered-label inset. Historical test
+images are never decoded for fitting. Final split sizes are 63 training
+captures from nine groups, 42 validation from six groups, and 21 test from
+three new groups. All share the same synthetic font and fixture family.
+
+Seed 20261212, Adam/BCE and 600 epochs selected epoch 554 by validation loss.
+Observed CPU fitting time was 1.134 s; the maximum PyTorch/NumPy prediction
+difference was `8.27e-8`. The target remains exact frozen-OCR transcription,
+not human readability or the final inspection decision.
+
+Both this model and the unchanged original model classified all 21 new test
+captures correctly at threshold 0.5 (five positive OCR-proxy labels). An
+always-unreadable predictor scores 16/21. In the 15-episode robot comparison,
+both models tied the geometric controller: two correct definitive decisions
+and one expected sealed-case escalation per three cases. There is no measured
+neural advantage over geometry or improvement from retraining in these tasks.
+
+The ranker requires the registered tray perception profile with an eight-pixel
+ROI inset. The dashboard prevents applying it to the original diagnostics;
+the robot backend falls back to geometry when that profile is incompatible.
+Uncalibrated scores rank views only. Feature-support fallback, collision checks,
+fresh sensing and distinct-view agreement remain separate. The support bound
+is an engineering heuristic, not a validated distribution-shift detector.
+
+Artifact SHA-256:
+`88df7d6a5be81d4b2fef4c0f9f3b28a5931a522664eb590ca4bd3e90be679b6d`.
+See [tray protocol and results](../docs/TRAY_INSPECTION.md) and
+[recorded fitting metrics](../docs/tray/model_training.json).
+
+## Original diagnostic view selector
 
 `view_selector_v1.json` is a small exported model trained locally with
 PyTorch 2.15.0 on CPU. It contains weights and normalization metadata, so the

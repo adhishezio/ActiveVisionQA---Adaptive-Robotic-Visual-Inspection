@@ -10,6 +10,12 @@ is attached to the robot tool. The baseline uses five configured viewpoints.
 The advanced version samples 22 goals, optionally ranks them with a
 PyTorch-trained model, and requires agreement across distinct observations.
 
+The current demo checks an incoming part while it remains in a transport tray.
+Walls, packing posts, a top brace and a neighbouring part obstruct the marking.
+Choose a difficulty, reproduce a layout by seed, or place the wrong part in
+the tray. A sealed cover should lead to review. See the
+[tray inspection guide](docs/TRAY_INSPECTION.md).
+
 | First observation | After selecting a side view |
 |---|---|
 | ![Blocked inspection image](docs/active_vision/side_before.png) | ![Identifier visible from the selected side](docs/active_vision/side_after.png) |
@@ -44,14 +50,16 @@ Start the live dashboard with the included view-ranking model:
 
 ```bash
 bash scripts/dashboard.sh --ocr-model outputs/ocr-model \
-  --view-model models/view_selector_v1.json
+  --view-model models/tray_view_selector_v1.json
 ```
 
 Open `http://127.0.0.1:8088`, choose a workcell condition and start an inspection.
-The dashboard shows the camera stream, candidate scores and recorded evidence.
-The default advanced configuration requires two matching views within a
-three-observation budget. The exported model runs with NumPy; PyTorch is needed
-only for retraining. [Advanced guide](docs/ADVANCED.md) · [Model card](models/README.md).
+The dashboard shows the camera stream, registered tray layout, candidate scores
+and recorded evidence. Tray tasks require two matching distinct views within
+four observations. Original diagnostics retain a three-observation budget;
+use geometry or the original model for those. The exported model runs with
+NumPy; PyTorch is needed only for offline retraining.
+[Advanced guide](docs/ADVANCED.md) · [Model cards](models/README.md).
 
 For the original geometric two-view comparison, with front/back and overhead
 views obstructed:
@@ -101,6 +109,15 @@ and motion gates remain separate. Outside its training feature support it
 falls back to the geometric utility. VLMs and real hardware are not used.
 
 ## Recorded checks
+
+The 10 December tray comparison ran five policies on three held-out layouts
+(15 robot episodes). Geometry and both neural rankers accepted the easy part,
+rejected the wrong part in the hard tray, and escalated the sealed tray. Both
+fixed sequences remained inconclusive on the hard tray. All motion, image and
+decision audits passed. Retraining did not improve the robot's decisions over
+geometry or the prior model on this small set. The current local checks passed
+158 unit/interface tests, colcon build and five original simulator regressions.
+[Tray results and limits](docs/TRAY_INSPECTION.md#recorded-verification--10-december-2026).
 
 The original 13 November 2026 comparison started each policy in a fresh workcell with
 matching initial joint states:

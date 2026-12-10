@@ -44,7 +44,7 @@ def evaluate(model_path: Path, datasets: list[Path]) -> dict:
         raise ValueError('Duplicate evaluation captures')
     labels=[r['label'] for r in rows]
     predictions=[model.evaluate(r['features']) for r in rows]
-    return {'scope':'original test plus explicitly declared follow-up; model unchanged; small synthetic scene groups',
+    return {'scope':'held-out test captures from supplied datasets; frozen model; small synthetic scene groups',
         'model_sha256':file_sha256(model_path),'metrics':binary_metrics(labels,[p['readability_score_uncalibrated'] for p in predictions]),
         'scene_groups':len({r['part_id'] for r in rows}),'within_training_support':sum(p['within_training_support'] for p in predictions),
         'always_unreadable_baseline_correct':sum(not label for label in labels),

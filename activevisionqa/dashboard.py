@@ -1,6 +1,7 @@
 """Loopback-only inspection dashboard and owned simulation lifecycle."""
 
 import argparse
+from dataclasses import replace
 import json
 import os
 from pathlib import Path
@@ -12,11 +13,12 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
-from .assets import WORLD_SCENARIOS
+from .assets import WORLD_SCENARIOS, scene_boxes
 from .cli import run_name
 from .config import Config
 from .dataset import write_json
 from .validate_simulation import stop_owned_process
+from .tray import TRAY_SCENARIOS, tray_profile
 
 WEB = Path(__file__).parent/'web'
 
@@ -27,6 +29,7 @@ class Dashboard:
     def __init__(self, config: Path, ocr_model: Path, view_model: Path | None, output: Path):
         self.config,self.ocr_model,self.view_model = config.resolve(),ocr_model.resolve(),view_model.resolve() if view_model else None
         self.task_config=Config.load(self.config)
+        self.active_config=self.task_config
         if not (self.ocr_model/'model.json').is_file():
             raise ValueError('OCR model bundle missing')
         self.output=output.resolve()
@@ -46,7 +49,7 @@ class Dashboard:
 
     def start(self, options: dict) -> str:
         """Validate all user choices before starting a simulation worker."""
-        if set(options)-{'scenario','learned','gui'}:
+        if set(options)-{'scenario','learned','gui','scene_seed','wrong_part'}:
             raise ValueError('Unknown inspection option')
         scenario=options.get('scenario','top_occluded')
         if scenario not in WORLD_SCENARIOS or scenario=='custom':
@@ -54,14 +57,27 @@ class Dashboard:
         learned,gui=options.get('learned',True),options.get('gui',False)
         if type(learned) is not bool or type(gui) is not bool:
             raise ValueError('learned and gui must be booleans')
+        seed=options.get('scene_seed',42)
+        wrong=options.get('wrong_part',False)
+        if type(seed) is not int or not 0<=seed<2**31 or type(wrong) is not bool:
+            raise ValueError('Provide a nonnegative integer scene seed and boolean wrong_part')
+        config=tray_profile(self.task_config,scenario,seed,wrong) if scenario in TRAY_SCENARIOS else self.task_config
+        if wrong and scenario not in TRAY_SCENARIOS:
+            raise ValueError('Wrong-part option applies to tray inspection only')
         if learned and (self.view_model is None or not self.view_model.is_file()):
             raise ValueError('Train/provide a view model, or select the geometric policy')
+        if learned and self._learned_domain()=='incoming_part_ID_in_transport_tray' and scenario not in TRAY_SCENARIOS:
+            raise ValueError('The tray model requires a tray task; use geometry for original diagnostics')
         with self.lock:
             if self.thread is not None and self.thread.is_alive():
                 raise ValueError('An inspection is already running')
             self.directory=self.output/('inspection_'+run_name())
             self.directory.mkdir(exist_ok=False)
             self.scenario,self.status,self.error=scenario,'starting',None
+            self.active_config=config
+            write_json(self.directory/'config.json',config.to_dict())
+            write_json(self.directory/'task.json',{'scenario':scenario,'scene_seed':seed,
+                'wrong_part':wrong,'use_case':'incoming_part_ID_in_transport_tray' if scenario in TRAY_SCENARIOS else 'baseline'})
             self.cancel.clear()
             domain=self.domain_base+(self.job_number % 100)
             self.job_number+=1
@@ -73,6 +89,11 @@ class Dashboard:
         """Request shutdown of this dashboard's inspection and simulator only."""
         self.cancel.set()
 
+    def _learned_domain(self):
+        if self.view_model and self.view_model.is_file():
+            return json.loads(self.view_model.read_text()).get('training',{}).get('use_case','diagnostic')
+        return 'diagnostic'
+
     def _run(self, directory: Path, scenario: str, learned: bool, gui: bool, domain: int):
         project=Path(__file__).resolve().parent.parent
         env=os.environ.copy()
@@ -83,9 +104,9 @@ class Dashboard:
         try:
             with (directory/'simulation.log').open('x') as simulation_log, (directory/'inspection.log').open('x') as inspection_log:
                 simulator=subprocess.Popen(['bash',str(project/'scripts/run_simulation.sh'),f'gui:={str(gui).lower()}',
-                    'scenario:='+scenario,'config:='+str(self.config),'output_root:='+str(directory/'worlds')],
+                    'scenario:='+scenario,'config:='+str(directory/'config.json'),'output_root:='+str(directory/'worlds')],
                     env=env,cwd=project,stdout=simulation_log,stderr=subprocess.STDOUT,start_new_session=True)
-                command=['bash',str(project/'scripts/inspect_robot.sh'),'--config',str(self.config),
+                command=['bash',str(project/'scripts/inspect_robot.sh'),'--config',str(directory/'config.json'),
                     '--scenario',scenario,'--ocr-model',str(self.ocr_model),'--live-preview','--output',str(directory/'run')]
                 if learned:
                     command.extend(['--view-model',str(self.view_model)])
@@ -121,8 +142,15 @@ class Dashboard:
             result={'status':self.status,'error':self.error,'scenario':self.scenario,'token':self.token,
                 'learned_available':bool(self.view_model and self.view_model.is_file()),
                 'events':[],'result':None,'images':[],'candidates':[],'live_image':None,'live_stamp':None}
-            result['limits']={'max_views':self.task_config.max_views,
-                'min_confirmations':self.task_config.min_confirmations,'candidate_count':len(self.task_config.viewpoints())}
+            result['limits']={'max_views':self.active_config.max_views,
+                'min_confirmations':self.active_config.min_confirmations,'candidate_count':len(self.active_config.viewpoints())}
+            result['scene_seed']=self.active_config.scene_seed
+            result['barriers']=len(scene_boxes(self.scenario or 'clear',self.active_config))-2
+            result['expected_identifier']=self.active_config.expected_text
+            result['learned_domain']=self._learned_domain()
+            result['layout']={'frame_id':self.active_config.world_frame,'target':self.active_config.target,
+                'boxes':scene_boxes(self.scenario or 'clear',self.active_config),
+                'goals':[{'name':v.name,'position':v.camera_pose.position} for v in self.active_config.viewpoints()]}
             if directory is None:
                 return result
             result['run_id']=directory.name

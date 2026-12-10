@@ -8,8 +8,9 @@ import xml.etree.ElementTree as ET
 from .config import Config
 from .fixtures import marker_image
 from .markings import TEXT_HEIGHT_M, TEXT_WIDTH_M, TEXT_FONT, ink_rectangles, surface_text, text_bitmap
+from .tray import TRAY_SCENARIOS, tray_boxes
 
-WORLD_SCENARIOS = ("clear", "occluded", "wrong_id", "all_occluded", "three_sides_occluded", "top_occluded", "covered", "custom")
+WORLD_SCENARIOS = ("clear", "occluded", "wrong_id", "all_occluded", "three_sides_occluded", "top_occluded", "covered", "custom", *TRAY_SCENARIOS)
 
 
 def scene_boxes(scenario: str, config: Config | None = None) -> list[dict]:
@@ -31,6 +32,8 @@ def scene_boxes(scenario: str, config: Config | None = None) -> list[dict]:
         boxes.append({"name": "inspection_cover", "size": [.21, .12, .035], "position": [x, y, z+.0275]})
     if scenario == "top_occluded":
         boxes.append({"name": "overhead_occluder", "size": [.10, .08, .012], "position": [x, y, z+.20]})
+    if scenario in TRAY_SCENARIOS:
+        boxes.extend(tray_boxes(scenario,config.target,config.scene_seed))
     boxes.extend({"name": f"occluder_custom_{i}", "position": list(box[:3]), "size": list(box[3:])}
                  for i, box in enumerate(config.extra_boxes))
     return boxes
@@ -105,7 +108,8 @@ def generate_workcell(directory: str | Path, scenario: str, config: Config) -> P
             _sub(geometry, "size", " ".join(map(str, box["size"])))
             if kind == "visual":
                 material = _sub(element, "material")
-                color = "0.10 0.12 0.15 1" if "occluder" in box["name"] else "0.55 0.57 0.59 1"
+                color = ("0.12 0.24 0.31 1" if box['name'].startswith('tray_')
+                         else "0.10 0.12 0.15 1" if "occluder" in box["name"] else "0.55 0.57 0.59 1")
                 _sub(material, "ambient", color)
                 _sub(material, "diffuse", color)
         if box["name"] == "inspection_part":

@@ -565,6 +565,10 @@ def run_robot(config: Config, output: Path, scenario: str, ocr_model: Path | Non
                     recorder.write_json('view_model.json', ranker.data)
                     recorder.event('VIEW_MODEL', sha256=ranker.sha256(), training_framework='PyTorch',
                                    inference='NumPy', score_calibrated=False)
+                    if (ranker.data.get('training',{}).get('use_case')=='incoming_part_ID_in_transport_tray'
+                            and config.roi_inset_px!=8):
+                        recorder.event('VIEW_MODEL_FALLBACK',reason='tray_ranker_requires_registered_eight_pixel_inset')
+                        ranker=None
                 result = InspectionRunner(config, backend, inspector, recorder, ranker).run()
             except Exception as exc:
                 result = InspectionResult(Outcome.ERROR, f"startup: {type(exc).__name__}: {exc}",

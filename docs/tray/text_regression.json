@@ -1,0 +1,122 @@
+{
+  "scope": "Gazebo/MoveIt scenario smoke suite",
+  "cases": [
+    {
+      "scenario": "occluded",
+      "policy": "fixed_view",
+      "expected": "ESCALATE",
+      "matched": true,
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 1,
+        "sampled_collision_states": 33,
+        "max_position_error_m": 0.000573595685734486
+      },
+      "exit_code": 3,
+      "result": {
+        "outcome": "ESCALATE",
+        "reason": "insufficient_text_contrast",
+        "views": 1,
+        "motion_attempts": 1,
+        "elapsed_seconds": 4.9531954060003045,
+        "backend": "gazebo_moveit"
+      },
+      "run_directory": "occluded_fixed_view"
+    },
+    {
+      "scenario": "occluded",
+      "policy": "active",
+      "expected": "ACCEPT",
+      "matched": true,
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 2,
+        "sampled_collision_states": 52,
+        "max_position_error_m": 0.0005735956759404436
+      },
+      "exit_code": 0,
+      "result": {
+        "outcome": "ACCEPT",
+        "reason": "expected_text_and_quality",
+        "views": 2,
+        "motion_attempts": 2,
+        "elapsed_seconds": 8.570801333000418,
+        "backend": "gazebo_moveit"
+      },
+      "run_directory": "occluded_active"
+    },
+    {
+      "scenario": "wrong_id",
+      "policy": "active",
+      "expected": "REJECT",
+      "matched": true,
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 1,
+        "sampled_collision_states": 33,
+        "max_position_error_m": 0.0008846300687629156
+      },
+      "exit_code": 0,
+      "result": {
+        "outcome": "REJECT",
+        "reason": "unexpected_text",
+        "views": 1,
+        "motion_attempts": 1,
+        "elapsed_seconds": 5.041536332999385,
+        "backend": "gazebo_moveit"
+      },
+      "run_directory": "wrong_id_active"
+    },
+    {
+      "scenario": "all_occluded",
+      "policy": "active",
+      "expected": "ESCALATE",
+      "matched": true,
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 2,
+        "sampled_collision_states": 84,
+        "max_position_error_m": 0.000547601292990881
+      },
+      "exit_code": 3,
+      "result": {
+        "outcome": "ESCALATE",
+        "reason": "insufficient_text_contrast",
+        "views": 2,
+        "motion_attempts": 2,
+        "elapsed_seconds": 11.116280169000675,
+        "backend": "gazebo_moveit"
+      },
+      "run_directory": "all_occluded_active"
+    },
+    {
+      "scenario": "clear",
+      "policy": "unreachable",
+      "expected": "ESCALATE",
+      "matched": true,
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 0,
+        "sampled_collision_states": 0,
+        "max_position_error_m": null
+      },
+      "exit_code": 3,
+      "result": {
+        "outcome": "ESCALATE",
+        "reason": "plan_validation: RuntimeError: collision_aware_ik_error_-31",
+        "views": 0,
+        "motion_attempts": 1,
+        "elapsed_seconds": 1.0130324040001142,
+        "backend": "gazebo_moveit"
+      },
+      "run_directory": "clear_unreachable"
+    }
+  ],
+  "matched": 5,
+  "total": 5
+}

@@ -1,0 +1,57 @@
+{
+  "scope": "same three predeclared tray test groups, consistent eight-pixel registered ROI inset",
+  "prior": {
+    "scope": "held-out test captures from supplied datasets; frozen model; small synthetic scene groups",
+    "model_sha256": "a4ae1a75fb4ad7cb04ac998b4df489f66e913a34bb4d79c38204fcb5cc26d831",
+    "metrics": {
+      "samples": 21,
+      "readable_proxy_positives": 5,
+      "correct": 21,
+      "accuracy": 1.0,
+      "false_positive_count": 0,
+      "false_negative_count": 0,
+      "binary_cross_entropy": 0.10861306571415723,
+      "brier_score": 0.031410963792317136,
+      "threshold": 0.5,
+      "score_calibrated": false
+    },
+    "scene_groups": 3,
+    "within_training_support": 21,
+    "always_unreadable_baseline_correct": 16,
+    "always_readable_baseline_correct": 5,
+    "model_refitted": false,
+    "datasets": [
+      {
+        "plan_sha256": "2fa1253e57f3d94492ca9a7a42891fd923933e9914ffdd1a7c66c6cccb818e71",
+        "samples_sha256": "ef2843202602ea174249dbb5e214e15e12928569da25e129e5d2a3da79a466a8"
+      }
+    ]
+  },
+  "tray": {
+    "scope": "held-out test captures from supplied datasets; frozen model; small synthetic scene groups",
+    "model_sha256": "88df7d6a5be81d4b2fef4c0f9f3b28a5931a522664eb590ca4bd3e90be679b6d",
+    "metrics": {
+      "samples": 21,
+      "readable_proxy_positives": 5,
+      "correct": 21,
+      "accuracy": 1.0,
+      "false_positive_count": 0,
+      "false_negative_count": 0,
+      "binary_cross_entropy": 0.0007763913204157069,
+      "brier_score": 8.265629678454341e-06,
+      "threshold": 0.5,
+      "score_calibrated": false
+    },
+    "scene_groups": 3,
+    "within_training_support": 21,
+    "always_unreadable_baseline_correct": 16,
+    "always_readable_baseline_correct": 5,
+    "model_refitted": false,
+    "datasets": [
+      {
+        "plan_sha256": "2fa1253e57f3d94492ca9a7a42891fd923933e9914ffdd1a7c66c6cccb818e71",
+        "samples_sha256": "ef2843202602ea174249dbb5e214e15e12928569da25e129e5d2a3da79a466a8"
+      }
+    ]
+  }
+}

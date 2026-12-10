@@ -3,7 +3,7 @@
 import re
 
 from .config import Config
-from .markings import project_text_roi, rectify_text_roi
+from .markings import project_text_roi, rectify_text_roi, inset_registered_roi
 from .models import Evidence, Observation, Outcome
 from .ocr import LineRecognizer, OcrPrediction
 
@@ -33,7 +33,7 @@ class TextInspector:
         self.roi_error = None
         try:
             corners = project_text_roi(self.config, observation.camera_pose, self.intrinsics)
-            return rectify_text_roi(observation.image, corners)
+            return inset_registered_roi(rectify_text_roi(observation.image, corners),self.config.roi_inset_px)
         except ValueError as exc:
             self.roi_error = str(exc)
             return None

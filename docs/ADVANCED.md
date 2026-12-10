@@ -1,5 +1,10 @@
 # Advanced inspection: learned view ranking and live dashboard
 
+The current [transport-tray demo](TRAY_INSPECTION.md) adds seeded barriers,
+wrong-part tasks and a newly trained ranker. The commands and measurements
+below retain the original diagnostic model and its evaluation; they are not
+results for the newer tray model.
+
 The advanced configuration samples 22 camera goals, ranks feasible views,
 and requires two matching readings from geometrically distinct viewpoints
 before accepting or rejecting an inspection. The default budget is three

@@ -1,0 +1,54 @@
+{
+  "complete": true,
+  "statuses": [
+    {
+      "case_id": "train_000",
+      "exit_code": 0,
+      "samples": 7
+    },
+    {
+      "case_id": "train_001",
+      "exit_code": 0,
+      "samples": 7
+    },
+    {
+      "case_id": "train_002",
+      "exit_code": 0,
+      "samples": 7
+    },
+    {
+      "case_id": "validation_000",
+      "exit_code": 0,
+      "samples": 7
+    },
+    {
+      "case_id": "validation_001",
+      "exit_code": 0,
+      "samples": 7
+    },
+    {
+      "case_id": "validation_002",
+      "exit_code": 0,
+      "samples": 7
+    },
+    {
+      "case_id": "test_000",
+      "exit_code": 0,
+      "samples": 7
+    },
+    {
+      "case_id": "test_001",
+      "exit_code": 0,
+      "samples": 7
+    },
+    {
+      "case_id": "test_002",
+      "exit_code": 0,
+      "samples": 7
+    }
+  ],
+  "plan_sha256": "2fa1253e57f3d94492ca9a7a42891fd923933e9914ffdd1a7c66c6cccb818e71",
+  "samples_sha256": "ef2843202602ea174249dbb5e214e15e12928569da25e129e5d2a3da79a466a8",
+  "label_definition": "frozen_ocr_exact_surface_transcription",
+  "feature_version": "avqa_view_geometry_v1"
+}

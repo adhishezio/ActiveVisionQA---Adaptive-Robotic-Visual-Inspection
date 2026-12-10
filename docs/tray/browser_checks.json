@@ -1,0 +1,82 @@
+[
+  {
+    "scenario": "tray_hard",
+    "scene_seed": 42,
+    "wrong_part": false,
+    "barriers": 8,
+    "learned": false,
+    "outcome": {
+      "outcome": "ACCEPT",
+      "reason": "independent_views_agree",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 24.349504587999945,
+      "backend": "gazebo_moveit"
+    },
+    "camera_stream_advanced": true,
+    "recording": "inspection_20261210T181441Z_8ab203da",
+    "request_guards_passed": true,
+    "browser_errors": [],
+    "stopping_checked": true
+  },
+  {
+    "scenario": "tray_hard",
+    "scene_seed": 42,
+    "wrong_part": false,
+    "barriers": 8,
+    "learned": true,
+    "outcome": {
+      "outcome": "ACCEPT",
+      "reason": "independent_views_agree",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 22.75015095300023,
+      "backend": "gazebo_moveit"
+    },
+    "camera_stream_advanced": true,
+    "recording": "inspection_20261210T183019Z_019c0435",
+    "request_guards_passed": true,
+    "browser_errors": [],
+    "stopping_checked": true
+  },
+  {
+    "scenario": "tray_hard",
+    "scene_seed": 42,
+    "wrong_part": true,
+    "barriers": 8,
+    "learned": true,
+    "outcome": {
+      "outcome": "REJECT",
+      "reason": "independent_views_agree",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 20.966411193000567,
+      "backend": "gazebo_moveit"
+    },
+    "camera_stream_advanced": true,
+    "recording": "inspection_20261210T183243Z_c31be215",
+    "request_guards_passed": true,
+    "browser_errors": [],
+    "stopping_checked": false
+  },
+  {
+    "scenario": "tray_sealed",
+    "scene_seed": 42,
+    "wrong_part": false,
+    "barriers": 9,
+    "learned": true,
+    "outcome": {
+      "outcome": "ESCALATE",
+      "reason": "no_feasible_informative_view",
+      "views": 1,
+      "motion_attempts": 1,
+      "elapsed_seconds": 7.489742158999434,
+      "backend": "gazebo_moveit"
+    },
+    "camera_stream_advanced": true,
+    "recording": "inspection_20261210T183812Z_6fb93667",
+    "request_guards_passed": true,
+    "browser_errors": [],
+    "stopping_checked": false
+  }
+]
