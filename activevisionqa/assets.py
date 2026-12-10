@@ -9,7 +9,7 @@ from .config import Config
 from .fixtures import marker_image
 from .markings import TEXT_HEIGHT_M, TEXT_WIDTH_M, TEXT_FONT, ink_rectangles, surface_text, text_bitmap
 
-WORLD_SCENARIOS = ("clear", "occluded", "wrong_id", "all_occluded", "three_sides_occluded", "top_occluded", "covered")
+WORLD_SCENARIOS = ("clear", "occluded", "wrong_id", "all_occluded", "three_sides_occluded", "top_occluded", "covered", "custom")
 
 
 def scene_boxes(scenario: str, config: Config | None = None) -> list[dict]:
@@ -31,6 +31,8 @@ def scene_boxes(scenario: str, config: Config | None = None) -> list[dict]:
         boxes.append({"name": "inspection_cover", "size": [.21, .12, .035], "position": [x, y, z+.0275]})
     if scenario == "top_occluded":
         boxes.append({"name": "overhead_occluder", "size": [.10, .08, .012], "position": [x, y, z+.20]})
+    boxes.extend({"name": f"occluder_custom_{i}", "position": list(box[:3]), "size": list(box[3:])}
+                 for i, box in enumerate(config.extra_boxes))
     return boxes
 
 

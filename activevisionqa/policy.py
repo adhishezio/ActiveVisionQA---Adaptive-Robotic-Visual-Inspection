@@ -5,8 +5,9 @@ import time
 from typing import cast
 
 from .config import Config
+from .consensus import EvidenceConsensus
 from .geometry import pose_error
-from .models import AcquisitionError, ActiveVisionBackend, Backend, InspectionResult, Outcome, Viewpoint
+from .models import AcquisitionError, ActiveVisionBackend, Backend, Evidence, InspectionResult, Outcome, Viewpoint
 from .recording import RunRecorder
 from .view_selection import SelectionParameters, select_view
 
@@ -24,11 +25,12 @@ def validate_viewpoint(viewpoint: Viewpoint, config: Config) -> None:
 class InspectionRunner:
     """Try each candidate at most once; stop on unsafe/uncertain execution."""
 
-    def __init__(self, config: Config, backend: Backend, inspector, recorder: RunRecorder):
+    def __init__(self, config: Config, backend: Backend, inspector, recorder: RunRecorder, view_model=None):
         self.config = config
         self.backend = backend
         self.inspector = inspector
         self.recorder = recorder
+        self.view_model = view_model
 
     def run(self) -> InspectionResult:
         """Execute a bounded inspection, preserving all abstentions and failures."""
@@ -36,6 +38,13 @@ class InspectionRunner:
         views = attempts = 0
         outcome, reason = Outcome.ESCALATE, "view_budget_exhausted"
         pending = list(self.config.viewpoints())
+        if self.config.selection_policy == "sequence" and self.config.sequence_order:
+            indices = list(self.config.sequence_order)
+            indices.extend(i for i in range(len(pending)) if i not in indices)
+            pending = [pending[i] for i in indices]
+        consensus = EvidenceConsensus(self.config.min_confirmations, self.config.target,
+                                      self.config.min_confirmation_translation_m,
+                                      self.config.min_confirmation_parallax_rad)
         last_evidence = None
         deadline = start+self.config.max_episode_seconds
         self.recorder.event("START", backend=self.backend.mode, selection_policy=self.config.selection_policy)
@@ -49,7 +58,7 @@ class InspectionRunner:
                     context = active_backend.view_context()
                     self.recorder.event("VIEW_CONTEXT", context=context)
                     selected = select_view(pending, context, SelectionParameters.from_config(self.config),
-                                           last_evidence, active_backend.preview_viewpoint, deadline)
+                                           last_evidence, active_backend.preview_viewpoint, deadline, self.view_model)
                     self.recorder.event("VIEW_SELECTION", selected=selected.viewpoint.name if selected.viewpoint else None,
                                         reason=selected.reason, candidates=selected.candidates,
                                         evidence_reason=last_evidence.reason if last_evidence else None,
@@ -113,7 +122,6 @@ class InspectionRunner:
                     if inspection_image is not None:
                         roi_path = self.recorder.image(inspection_image, f"view_{views:02d}_roi.png")
                 evidence = self.inspector.inspect(inspection_image)
-                last_evidence = evidence
                 self.recorder.event("ASSESS", viewpoint=viewpoint.name, image=image_path,
                                     image_stamp=observation.timestamp, optical_frame=observation.frame_id,
                                     actual_camera_pose=observation.camera_pose, evidence=evidence, roi_image=roi_path)
@@ -122,11 +130,15 @@ class InspectionRunner:
                                     definitive_inspection_observed=evidence.outcome in (Outcome.ACCEPT, Outcome.REJECT),
                                     observed_outcome=evidence.outcome, reason=evidence.reason,
                                     unselected_candidate_outcomes="unknown")
-                reason = evidence.reason
-                if evidence.outcome in (Outcome.ACCEPT, Outcome.REJECT):
-                    outcome = evidence.outcome
+                combined = consensus.observe(evidence, observation.camera_pose, observation.timestamp)
+                self.recorder.event("EVIDENCE_CONSENSUS", viewpoint=viewpoint.name, consensus=combined,
+                                    observed_identifier=evidence.text or list(evidence.identifiers))
+                last_evidence = Evidence(combined.outcome, combined.reason)
+                reason = combined.reason
+                if combined.outcome in (Outcome.ACCEPT, Outcome.REJECT, Outcome.ESCALATE):
+                    outcome = combined.outcome
                     break
-                if evidence.outcome != Outcome.REINSPECT:
+                if combined.outcome != Outcome.REINSPECT:
                     outcome, reason = Outcome.ERROR, "invalid_perception_outcome"
                     break
                 self.recorder.event("REINSPECT", reason=reason, views_used=views)

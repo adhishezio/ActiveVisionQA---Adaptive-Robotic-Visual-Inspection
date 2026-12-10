@@ -1,0 +1,31 @@
+{
+  "scope": "original test plus explicitly declared follow-up; model unchanged; small synthetic scene groups",
+  "model_sha256": "a4ae1a75fb4ad7cb04ac998b4df489f66e913a34bb4d79c38204fcb5cc26d831",
+  "metrics": {
+    "samples": 42,
+    "readable_proxy_positives": 9,
+    "correct": 32,
+    "accuracy": 0.7619047619047619,
+    "false_positive_count": 10,
+    "false_negative_count": 0,
+    "binary_cross_entropy": 0.3499792234320223,
+    "brier_score": 0.1275950851488924,
+    "threshold": 0.5,
+    "score_calibrated": false
+  },
+  "scene_groups": 6,
+  "within_training_support": 42,
+  "always_unreadable_baseline_correct": 33,
+  "always_readable_baseline_correct": 9,
+  "model_refitted": false,
+  "datasets": [
+    {
+      "plan_sha256": "54cb4aa2dee5789a000309ce365faf04fbe44bf0c5d08c264c34458bf02b2a54",
+      "samples_sha256": "b03f7b142a5843fbca4b38e7a04810b2aca27f538f953a195a7d3c0cb29694fa"
+    },
+    {
+      "plan_sha256": "f5b225cd596255826105680dba75636a4d5181ae1224e2cd293a2d3094a0e922",
+      "samples_sha256": "34d292060177a1a1ff1c981e57911b5334af6873411460dbd0fa82edf6fe96b1"
+    }
+  ]
+}

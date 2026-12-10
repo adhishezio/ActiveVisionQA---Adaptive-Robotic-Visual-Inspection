@@ -24,6 +24,7 @@ packages=(
   python3-pil
   python3-pytest
   python3-colcon-common-extensions
+  python3-venv
 )
 
 sudo apt-get update

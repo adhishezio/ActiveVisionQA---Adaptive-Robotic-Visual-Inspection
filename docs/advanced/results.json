@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-10",
+  "version": "0.2.0",
+  "scope": "advanced simulation prototype; no production/hardware safety or industrial generalization claim",
+  "features": {
+    "generated_camera_goals": 22,
+    "default_observation_budget": 3,
+    "distinct_view_confirmations": 2,
+    "training_framework": "PyTorch 2.15.0+cpu",
+    "inference": "NumPy",
+    "neural_parameters": 257,
+    "dashboard": "loopback HTTP, actual ROS camera preview up to 2 Hz"
+  },
+  "tests": {
+    "unit_interface_passed": 142,
+    "local_release_checks": "shell syntax, Python compile, pytest and colcon passed",
+    "original_text_regression": "5/5 expected outcomes and evidence audits",
+    "robot_episodes": 24,
+    "all_robot_evidence_audits_passed": true,
+    "matched_initial_joint_states": true
+  },
+  "collection": {
+    "original_scenes": 12,
+    "followup_scenes": 3,
+    "captured_observations": 105,
+    "attempted_goals": 120,
+    "planning_failures_with_unknown_labels": 15,
+    "train": 42,
+    "validation": 21,
+    "original_test": 21,
+    "followup_test": 21,
+    "label": "frozen OCR exact surface transcription; proxy, not human readability"
+  },
+  "model_sha256": "a4ae1a75fb4ad7cb04ac998b4df489f66e913a34bb4d79c38204fcb5cc26d831",
+  "browser_checks": [
+    {
+      "scenario": "top_occluded",
+      "learned": true,
+      "outcome": {
+        "outcome": "ACCEPT",
+        "reason": "independent_views_agree",
+        "views": 3,
+        "motion_attempts": 3,
+        "elapsed_seconds": 26.307137526999895,
+        "backend": "gazebo_moveit"
+      },
+      "camera_stream_advanced": true,
+      "recording": "inspection_20261210T172213Z_727432e2",
+      "request_guards_passed": true,
+      "browser_errors": [],
+      "stopping_checked": true
+    },
+    {
+      "scenario": "wrong_id",
+      "learned": true,
+      "outcome": {
+        "outcome": "REJECT",
+        "reason": "independent_views_agree",
+        "views": 2,
+        "motion_attempts": 2,
+        "elapsed_seconds": 14.026845325999602,
+        "backend": "gazebo_moveit"
+      },
+      "camera_stream_advanced": true,
+      "recording": "inspection_20261210T173420Z_25dbc5a0",
+      "request_guards_passed": true,
+      "browser_errors": [],
+      "stopping_checked": false
+    },
+    {
+      "scenario": "top_occluded",
+      "learned": true,
+      "outcome": {
+        "outcome": "ACCEPT",
+        "reason": "independent_views_agree",
+        "views": 3,
+        "motion_attempts": 3,
+        "elapsed_seconds": 23.932716475000234,
+        "backend": "gazebo_moveit"
+      },
+      "camera_stream_advanced": true,
+      "recording": "inspection_20261210T173626Z_dc3a85fd",
+      "request_guards_passed": true,
+      "browser_errors": [],
+      "stopping_checked": true
+    }
+  ],
+  "comparison_summary": {
+    "policies": {
+      "sequence_overhead": {
+        "cases": 6,
+        "acceptable_cases": 3,
+        "defective_cases": 3,
+        "outcomes": {
+          "ESCALATE": 5,
+          "ACCEPT": 1
+        },
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "correct_definitive_decisions": 1,
+        "correct_definitive_fraction": 0.16666666666666666,
+        "escalation_fraction": 0.8333333333333334,
+        "error_fraction": 0.0,
+        "mean_views": 2.8333333333333335,
+        "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+        "correct_definitive_wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ],
+        "false_accept_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "false_reject_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "mean_inspection_seconds": 11.81907498999999,
+        "median_inspection_seconds": 12.69271846200013
+      },
+      "sequence_side": {
+        "cases": 6,
+        "acceptable_cases": 3,
+        "defective_cases": 3,
+        "outcomes": {
+          "ESCALATE": 5,
+          "ACCEPT": 1
+        },
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "correct_definitive_decisions": 1,
+        "correct_definitive_fraction": 0.16666666666666666,
+        "escalation_fraction": 0.8333333333333334,
+        "error_fraction": 0.0,
+        "mean_views": 2.8333333333333335,
+        "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+        "correct_definitive_wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ],
+        "false_accept_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "false_reject_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "mean_inspection_seconds": 15.361838424499942,
+        "median_inspection_seconds": 16.152276405000066
+      },
+      "geometric": {
+        "cases": 6,
+        "acceptable_cases": 3,
+        "defective_cases": 3,
+        "outcomes": {
+          "ESCALATE": 5,
+          "ACCEPT": 1
+        },
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "correct_definitive_decisions": 1,
+        "correct_definitive_fraction": 0.16666666666666666,
+        "escalation_fraction": 0.8333333333333334,
+        "error_fraction": 0.0,
+        "mean_views": 2.1666666666666665,
+        "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+        "correct_definitive_wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ],
+        "false_accept_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "false_reject_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "mean_inspection_seconds": 15.460980190000024,
+        "median_inspection_seconds": 16.07583036899996
+      },
+      "learned": {
+        "cases": 6,
+        "acceptable_cases": 3,
+        "defective_cases": 3,
+        "outcomes": {
+          "ESCALATE": 5,
+          "ACCEPT": 1
+        },
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "correct_definitive_decisions": 1,
+        "correct_definitive_fraction": 0.16666666666666666,
+        "escalation_fraction": 0.8333333333333334,
+        "error_fraction": 0.0,
+        "mean_views": 2.1666666666666665,
+        "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+        "correct_definitive_wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ],
+        "false_accept_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "false_reject_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "mean_inspection_seconds": 15.86965562650001,
+        "median_inspection_seconds": 16.32882384350023
+      }
+    },
+    "learned_minus_baseline": {
+      "sequence_overhead": {
+        "paired_scenes": 6,
+        "correct_decision_fraction_difference": 0.0,
+        "paired_scene_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "scope": "small-scene descriptive interval; not proof of general superiority"
+      },
+      "sequence_side": {
+        "paired_scenes": 6,
+        "correct_decision_fraction_difference": 0.0,
+        "paired_scene_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "scope": "small-scene descriptive interval; not proof of general superiority"
+      },
+      "geometric": {
+        "paired_scenes": 6,
+        "correct_decision_fraction_difference": 0.0,
+        "paired_scene_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "scope": "small-scene descriptive interval; not proof of general superiority"
+      }
+    }
+  },
+  "limitations": [
+    "Only one of six evaluation scenes produced a definitive decision for each policy; other scenes escalated.",
+    "No learned-policy success advantage established; mean inspection times were 11.819/15.362/15.461/15.870 s for overhead/side/geometric/learned in these single runs.",
+    "OCR boundary-component rejection limits readable views.",
+    "Original OCR-proxy test contained no positives; explicit follow-up retained original failures without refitting.",
+    "Combined proxy classifier correct 32/42; constant-unreadable baseline correct 33/42.",
+    "Static known box geometry and one synthetic font family.",
+    "Planning/timings are stochastic; no production, real-image or real-robot validation."
+  ],
+  "source_and_artifact_files": {
+    "config/advanced_inspection.json": "384cc52618ff4ba23a30b1bb3df655e4080e14fb3bc676012007f40e1da04fe4",
+    "activevisionqa/candidates.py": "02c39ab0b20b98a877c811d22b66c6bfe3d0dafd285eb86b55a49d74d64d050f",
+    "activevisionqa/consensus.py": "d60535e465fdb5d001029901a135659533d8dac6c18f937e74f38a8aff78bdd6",
+    "activevisionqa/learned_views.py": "8c7ec9c2ebfe40d020382f437a39525465bb23632c0d48e219c9ef061f1ab4d9",
+    "activevisionqa/train_views.py": "4376bdee98d0ca8d307c1279a7e90ffc72b6b7c5e29f22b2968f6dae0b171ccc",
+    "activevisionqa/view_data.py": "a0484cddce20144eb30cca87113068e19046b2a7fd428da45f3051950ac3c733",
+    "activevisionqa/research_benchmark.py": "1cf539fba26578e4761f4a27963a71e5ac5e2688bb743b0144868aaf523b1ee9",
+    "activevisionqa/dashboard.py": "2b011b031a51ca68009b5250e943439c476d1a54cabe716d95cfbbe77826eae6"
+  }
+}

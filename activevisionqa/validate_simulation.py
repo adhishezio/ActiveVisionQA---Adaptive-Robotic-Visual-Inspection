@@ -16,8 +16,6 @@ from .validation import audit_run
 
 def stop_owned_process(process: subprocess.Popen) -> None:
     """Stop only the process group created by this validation run."""
-    if process.poll() is not None:
-        return
     for sig, timeout in ((signal.SIGINT, 15), (signal.SIGTERM, 5), (signal.SIGKILL, 5)):
         try:
             os.killpg(process.pid, sig)
@@ -25,9 +23,16 @@ def stop_owned_process(process: subprocess.Popen) -> None:
             return
         try:
             process.wait(timeout=timeout)
-            return
+            # The launch leader may exit before its children. The process
+            # group remains ours; do not skip cleanup merely because poll()
+            # reports that the original leader has completed.
+            os.killpg(process.pid, 0)
+            if sig != signal.SIGKILL:
+                time.sleep(.2)
         except subprocess.TimeoutExpired:
             continue
+        except ProcessLookupError:
+            return
 
 
 def main(argv=None) -> int:

@@ -1,5 +1,13 @@
 # Recorded validation — 12 November 2026
 
+**10 December update:** The advanced simulation extension passes 142
+unit/interface tests, five original text regressions, 24 held-out/follow-up
+robot comparison episodes with valid evidence, and real-browser learned-policy
+dashboard checks. All four policies concluded only 1/6 evaluation scenes;
+remaining cases escalated. See [ADVANCED.md](ADVANCED.md) for the frozen-model
+results, limitations and original failures. The historical results below retain
+their original dates and scope.
+
 **13 November update:** The text-data extension passes an expanded **85-test** suite, captures twelve robot-camera samples across six scenes, and reruns all five original marker scenarios successfully. See [TEXT_DATASET.md](TEXT_DATASET.md) for the new evidence. The original results below retain their original date and scope.
 
 **Subsequent 13 November update:** The trained OCR extension passes **105 tests**, five text simulator cases, five marker regressions and the fixed/active GUI demo. Model fitting and the fresh synthetic validation/test results are recorded in [OCR.md](OCR.md).

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "scope": "advanced simulation prototype; no industrial or hardware deployment claim",
+  "collection": {
+    "plan": "outputs/view-plan-20261210.json",
+    "counts": [
+      6,
+      3,
+      3
+    ],
+    "candidate_attempts_per_scene": 8,
+    "planning_failures": "unknown, never negative labels"
+  },
+  "learning": {
+    "features": "avqa_view_geometry_v1",
+    "architecture": "6-16-8-1 ReLU MLP",
+    "framework": "PyTorch 2.15.0+cpu",
+    "seed": 20261210,
+    "epochs": 600,
+    "optimizer": "Adam",
+    "lr": 0.01,
+    "weight_decay": 0.002,
+    "checkpoint_selection": "minimum validation BCE",
+    "label": "frozen OCR exact surface transcription",
+    "test_use": "once after export freeze"
+  },
+  "comparison": {
+    "policies": [
+      "sequence_overhead",
+      "sequence_side",
+      "geometric",
+      "learned"
+    ],
+    "split": "test",
+    "max_views": 3,
+    "min_confirmations": 2,
+    "fresh_world_per_policy": true,
+    "matched_starts": true
+  },
+  "acceptance": [
+    "original tests remain passing",
+    "generated viewpoints are gated by actual MoveIt plans",
+    "distinct-view agreement and contradictions tested",
+    "PyTorch/NumPy inference match within 1e-5",
+    "all held-out cases retained with denominators and motion/image audits",
+    "dashboard browser controls, live camera, start/stop and request validation exercised"
+  ],
+  "excluded": [
+    "real hardware",
+    "cloud training",
+    "external VLM",
+    "production certification",
+    "automatic main promotion"
+  ]
+}

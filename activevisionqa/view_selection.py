@@ -11,6 +11,7 @@ import time
 import numpy as np
 
 from .config import Config
+from .consensus import view_separation
 from .geometry import pose_matrix
 from .models import Evidence, Pose, SceneBox, ViewContext, Viewpoint
 
@@ -40,6 +41,8 @@ class SelectionParameters:
     view_duration_weight: float
     view_path_weight: float
     view_novelty_weight: float
+    min_confirmation_translation_m: float
+    min_confirmation_parallax_rad: float
 
     @classmethod
     def from_config(cls, config: Config) -> "SelectionParameters":
@@ -124,16 +127,23 @@ def visibility_features(viewpoint: Viewpoint, context: ViewContext, config: Sele
             "predicted_visible_fraction": fraction, "target_rays": len(points),
             "blocking_objects": sorted(names), "projected_min_label_edge_px": edge,
             "incidence_cosine": incidence, "view_change_rad": angle,
+            "camera_target_distance_m": float(np.linalg.norm(delta)),
+            "target_direction_x": float(delta[0]/np.linalg.norm(delta)),
+            "target_direction_y": float(delta[1]/np.linalg.norm(delta)),
             "camera_displacement_m": float(np.linalg.norm(camera-np.asarray(context.camera_pose.position)))}
 
 
 def select_view(candidates: list[Viewpoint], context: ViewContext, config: SelectionParameters,
-                evidence: Evidence | None, preview, deadline: float) -> Selection:
+                evidence: Evidence | None, preview, deadline: float, view_model=None) -> Selection:
     """Rank useful candidates with non-executing plans; execution must replan."""
     evaluations = []
     geometric = []
     for viewpoint in candidates:
         features = visibility_features(viewpoint, context, config)
+        if features["eligible"] and evidence and evidence.reason == "confirmation_required":
+            distance, parallax = view_separation(viewpoint.camera_pose, context.camera_pose, np.asarray(config.target))
+            if distance < config.min_confirmation_translation_m or parallax < config.min_confirmation_parallax_rad:
+                features.update(eligible=False, reason="insufficient_confirmation_parallax")
         row = {"viewpoint": viewpoint.name, "camera_pose": viewpoint.camera_pose.to_dict(), **features}
         evaluations.append(row)
         if features["eligible"]:
@@ -174,6 +184,11 @@ def select_view(candidates: list[Viewpoint], context: ViewContext, config: Selec
                  + resolution_weight*min(row["projected_min_label_edge_px"]/150., 1.)
                  + .25*row["incidence_cosine"] + novelty_weight*row["view_change_rad"]/math.pi
                  - config.view_duration_weight*duration - config.view_path_weight*path)
+        if view_model is not None:
+            prediction = view_model.evaluate(row)
+            row.update(prediction)
+            if prediction['within_training_support']:
+                score += config.view_visibility_weight*(prediction['readability_score_uncalibrated']-row['predicted_visible_fraction'])
         row.update(score=float(score), reason="ranked_feasible_candidate", effective_resolution_weight=resolution_weight,
                    effective_novelty_weight=novelty_weight)
         ranked.append((score, viewpoint))
@@ -182,4 +197,9 @@ def select_view(candidates: list[Viewpoint], context: ViewContext, config: Selec
     if not ranked:
         return Selection(None, "no_feasible_informative_view", evaluations)
     ranked.sort(key=lambda pair: (-pair[0], pair[1].name))
-    return Selection(ranked[0][1], "visibility_and_motion_cost", evaluations)
+    reason = 'visibility_and_motion_cost'
+    if view_model:
+        selected_row = next(row for row in evaluations if row['viewpoint']==ranked[0][1].name)
+        reason = ('learned_readability_and_motion_cost' if selected_row.get('within_training_support')
+                  else 'geometry_fallback_outside_model_support')
+    return Selection(ranked[0][1], reason, evaluations)

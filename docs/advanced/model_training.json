@@ -1,0 +1,52 @@
+{
+  "scope": "small grouped synthetic scene holdout; OCR-readability proxy, not industrial or human readability",
+  "model_sha256": "a4ae1a75fb4ad7cb04ac998b4df489f66e913a34bb4d79c38204fcb5cc26d831",
+  "seed": 20261210,
+  "selected_epoch": 38,
+  "training_seconds": 1.500119562000009,
+  "splits": {
+    "train": {
+      "samples": 42,
+      "readable_proxy_positives": 19,
+      "correct": 42,
+      "accuracy": 1.0,
+      "false_positive_count": 0,
+      "false_negative_count": 0,
+      "binary_cross_entropy": 0.21273292374771638,
+      "brier_score": 0.06083080559457573,
+      "threshold": 0.5,
+      "score_calibrated": false,
+      "scene_groups": 6,
+      "within_training_support": 42
+    },
+    "validation": {
+      "samples": 21,
+      "readable_proxy_positives": 3,
+      "correct": 19,
+      "accuracy": 0.9047619047619048,
+      "false_positive_count": 2,
+      "false_negative_count": 0,
+      "binary_cross_entropy": 0.1604739170207504,
+      "brier_score": 0.05652733997860478,
+      "threshold": 0.5,
+      "score_calibrated": false,
+      "scene_groups": 3,
+      "within_training_support": 21
+    },
+    "test": {
+      "samples": 21,
+      "readable_proxy_positives": 0,
+      "correct": 16,
+      "accuracy": 0.7619047619047619,
+      "false_positive_count": 5,
+      "false_negative_count": 0,
+      "binary_cross_entropy": 0.24327056658003926,
+      "brier_score": 0.09663146388801025,
+      "threshold": 0.5,
+      "score_calibrated": false,
+      "scene_groups": 3,
+      "within_training_support": 21
+    }
+  },
+  "maximum_export_prediction_error": 3.980241458645395e-08
+}

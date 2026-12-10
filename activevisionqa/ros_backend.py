@@ -57,6 +57,8 @@ class RosBackend:
         from rclpy.duration import Duration
 
         self.rclpy, self.config, self.scenario = rclpy, config, scenario
+        self.preview_directory = None
+        self.preview_updated = 0.
         self.lock = threading.Lock()
         self.image_message = self.camera_info = self.joint_state = None
         self.metadata = None
@@ -107,6 +109,26 @@ class RosBackend:
     def _image(self, message):
         with self.lock:
             self.image_message = message
+        directory = getattr(self, 'preview_directory', None)
+        if directory is not None and time.monotonic()-self.preview_updated >= .5:
+            self.preview_updated = time.monotonic()
+            try:
+                import cv2
+                image = self.bridge.imgmsg_to_cv2(message, desired_encoding='bgr8')
+                if image.shape[1] > 800:
+                    image = cv2.resize(image,(800,round(image.shape[0]*800/image.shape[1])))
+                ok,data = cv2.imencode('.jpg',image,[cv2.IMWRITE_JPEG_QUALITY,75])
+                if not ok:
+                    raise ValueError('Camera preview encoding failed')
+                temporary = directory/'live_camera.tmp'
+                temporary.write_bytes(data.tobytes())
+                temporary.replace(directory/'live_camera.jpg')
+                temporary = directory/'live_camera_json.tmp'
+                temporary.write_text(json.dumps({'timestamp':stamp_seconds(message.header.stamp),
+                    'frame_id':message.header.frame_id,'wall_time_ns':time.time_ns()}))
+                temporary.replace(directory/'live_camera.json')
+            except Exception as exc:
+                self.node.get_logger().warning(f'Optional camera preview failed: {exc}')
 
     def _info(self, message):
         with self.lock:
@@ -504,7 +526,8 @@ class RosBackend:
         self.node.destroy_node()
 
 
-def run_robot(config: Config, output: Path, scenario: str, ocr_model: Path | None = None, ocr_backend: str = "svm") -> int:
+def run_robot(config: Config, output: Path, scenario: str, ocr_model: Path | None = None,
+              ocr_backend: str = "svm", view_model: Path | None = None, live_preview: bool = False) -> int:
     """Run one real Gazebo inspection and record startup failures as evidence."""
     import rclpy
     rclpy.init(args=[])
@@ -516,6 +539,8 @@ def run_robot(config: Config, output: Path, scenario: str, ocr_model: Path | Non
         with RunRecorder(output, metadata) as recorder:
             try:
                 backend = RosBackend(config, scenario)
+                if live_preview:
+                    backend.preview_directory = recorder.directory
                 recorder.write_json("simulation.json", backend.metadata)
                 with (recorder.directory / "robot_description.urdf").open("x") as description:
                     description.write(backend.description)
@@ -533,7 +558,14 @@ def run_robot(config: Config, output: Path, scenario: str, ocr_model: Path | Non
                     inspector = TextInspector(config, recognizer, list(info.k))
                 else:
                     inspector = MarkerInspector(config)
-                result = InspectionRunner(config, backend, inspector, recorder).run()
+                ranker = None
+                if view_model is not None:
+                    from .learned_views import ViewModel
+                    ranker = ViewModel.load(view_model)
+                    recorder.write_json('view_model.json', ranker.data)
+                    recorder.event('VIEW_MODEL', sha256=ranker.sha256(), training_framework='PyTorch',
+                                   inference='NumPy', score_calibrated=False)
+                result = InspectionRunner(config, backend, inspector, recorder, ranker).run()
             except Exception as exc:
                 result = InspectionResult(Outcome.ERROR, f"startup: {type(exc).__name__}: {exc}",
                                           0, 0, time.monotonic()-started, "gazebo_moveit")

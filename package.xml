@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>activevisionqa</name>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <description>Simulation-only active visual inspection with bounded recovery and evidence logs.</description>
   <maintainer email="maintainer@example.invalid">ActiveVisionQA contributors</maintainer>
   <license>LicenseRef-Unspecified</license>

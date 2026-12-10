@@ -1,0 +1,1287 @@
+{
+  "protocol": {
+    "plan_sha256": "920b940dfa4ac723b9cb54917cc8522de15b7fed53c981a1525c5162438959c1",
+    "model_sha256": "a4ae1a75fb4ad7cb04ac998b4df489f66e913a34bb4d79c38204fcb5cc26d831",
+    "policies": [
+      "sequence_overhead",
+      "sequence_side",
+      "geometric",
+      "learned"
+    ],
+    "case_ids": [
+      "test_000",
+      "test_001",
+      "test_002",
+      "test_003",
+      "test_004",
+      "test_005"
+    ],
+    "split": "test",
+    "max_views": 3,
+    "min_confirmations": 2,
+    "bootstrap_seed": 20261210,
+    "fresh_world_per_policy": true,
+    "scope": "predeclared grouped synthetic scene holdout"
+  },
+  "complete": true,
+  "records": [
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 12.835899877999964,
+      "backend": "gazebo_moveit",
+      "case_id": "test_000",
+      "part_id": "part_0009",
+      "truth": "defective",
+      "policy": "sequence_overhead",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 89,
+        "max_position_error_m": 0.0006415071640184867
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 8.467604454,
+        "executed_planned_joint_path_length_rad": 4.80398216370393,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 5.322220531872157e-18,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.19998546412634e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.132914763766014e-15,
+          "wrist_3_joint": -9.922799219125679e-18
+        }
+      },
+      "run_directory": "runs/test_000_sequence_overhead"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 16.139124463999906,
+      "backend": "gazebo_moveit",
+      "case_id": "test_000",
+      "part_id": "part_0009",
+      "truth": "defective",
+      "policy": "sequence_side",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 119,
+        "max_position_error_m": 0.0006667267491934042
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 11.391939159,
+        "executed_planned_joint_path_length_rad": 6.380501292521437,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.5525805081680753e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.2033827574237125e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.12718491791475e-15,
+          "wrist_3_joint": -1.2651387108274717e-21
+        }
+      },
+      "run_directory": "runs/test_000_sequence_side"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 19.57186607199992,
+      "backend": "gazebo_moveit",
+      "case_id": "test_000",
+      "part_id": "part_0009",
+      "truth": "defective",
+      "policy": "geometric",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 60,
+        "max_position_error_m": 0.0006350865196569186
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 2
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [
+          "view_22",
+          "view_5"
+        ],
+        "selection_reasons": [
+          "visibility_and_motion_cost",
+          "visibility_and_motion_cost"
+        ],
+        "motion_previews": 12,
+        "rejected_previews": 4,
+        "successful_preview_planning_wall_seconds": 4.8500487140004225,
+        "executed_planned_duration_s": 5.571203784,
+        "executed_planned_joint_path_length_rad": 3.0535215709809918,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.4162746999187438e-15,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 5.298978738132292e-15,
+          "wrist_1_joint": -1.5699999999999805,
+          "wrist_2_joint": -1.0652504198039677e-14,
+          "wrist_3_joint": -2.641137329405222e-15
+        }
+      },
+      "run_directory": "runs/test_000_geometric"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 22.34383839400016,
+      "backend": "gazebo_moveit",
+      "case_id": "test_000",
+      "part_id": "part_0009",
+      "truth": "defective",
+      "policy": "learned",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 81,
+        "max_position_error_m": 0.0008055805618640734
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 2
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [
+          "view_22",
+          "view_10"
+        ],
+        "selection_reasons": [
+          "learned_readability_and_motion_cost",
+          "geometry_fallback_outside_model_support"
+        ],
+        "motion_previews": 12,
+        "rejected_previews": 4,
+        "successful_preview_planning_wall_seconds": 4.800443058000383,
+        "executed_planned_duration_s": 7.681525902,
+        "executed_planned_joint_path_length_rad": 4.929287722062786,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.1829378866276591e-13,
+          "shoulder_lift_joint": -1.569999999999947,
+          "elbow_joint": -6.933668593831266e-14,
+          "wrist_1_joint": -1.569999999999737,
+          "wrist_2_joint": -1.3652937807460918e-13,
+          "wrist_3_joint": -2.2059974093399353e-13
+        }
+      },
+      "run_directory": "runs/test_000_learned"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 12.74827723899989,
+      "backend": "gazebo_moveit",
+      "case_id": "test_001",
+      "part_id": "part_0010",
+      "truth": "acceptable",
+      "policy": "sequence_overhead",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 89,
+        "max_position_error_m": 0.0006135910800819021
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 8.481605777,
+        "executed_planned_joint_path_length_rad": 4.800578476956817,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.4441602909195248e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.203382811633821e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.127184538443991e-15,
+          "wrist_3_joint": -1.698819579821674e-21
+        }
+      },
+      "run_directory": "runs/test_001_sequence_overhead"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "insufficient_text_contrast",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 16.21688114599965,
+      "backend": "gazebo_moveit",
+      "case_id": "test_001",
+      "part_id": "part_0010",
+      "truth": "acceptable",
+      "policy": "sequence_side",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 119,
+        "max_position_error_m": 0.0005632517267256436
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 11.437462033000001,
+        "executed_planned_joint_path_length_rad": 6.399948233659011,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 7.41215162194382e-17,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.156051586323207e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.20701136284813e-15,
+          "wrist_3_joint": -1.3822381486410831e-16
+        }
+      },
+      "run_directory": "runs/test_001_sequence_side"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 24.242387134000182,
+      "backend": "gazebo_moveit",
+      "case_id": "test_001",
+      "part_id": "part_0010",
+      "truth": "acceptable",
+      "policy": "geometric",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 91,
+        "max_position_error_m": 0.0006119962323693198
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 2
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [
+          "view_3",
+          "view_18"
+        ],
+        "selection_reasons": [
+          "visibility_and_motion_cost",
+          "visibility_and_motion_cost"
+        ],
+        "motion_previews": 11,
+        "rejected_previews": 6,
+        "successful_preview_planning_wall_seconds": 3.2118669709998358,
+        "executed_planned_duration_s": 8.604599348,
+        "executed_planned_joint_path_length_rad": 4.648872085213868,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.6957498005674215e-17,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.192555592309556e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.14544604306342e-15,
+          "wrist_3_joint": -3.162024619993353e-17
+        }
+      },
+      "run_directory": "runs/test_001_geometric"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 24.19079484599979,
+      "backend": "gazebo_moveit",
+      "case_id": "test_001",
+      "part_id": "part_0010",
+      "truth": "acceptable",
+      "policy": "learned",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 92,
+        "max_position_error_m": 0.00098410915410721
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 2
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [
+          "view_10",
+          "view_3"
+        ],
+        "selection_reasons": [
+          "geometry_fallback_outside_model_support",
+          "learned_readability_and_motion_cost"
+        ],
+        "motion_previews": 11,
+        "rejected_previews": 6,
+        "successful_preview_planning_wall_seconds": 3.408177982000325,
+        "executed_planned_duration_s": 8.666494002,
+        "executed_planned_joint_path_length_rad": 5.2151863330258275,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 9.435875017945314e-15,
+          "shoulder_lift_joint": -1.5699999999999925,
+          "elbow_joint": 1.7783459665680466e-16,
+          "wrist_1_joint": -1.5699999999999639,
+          "wrist_2_joint": -1.928962047053752e-14,
+          "wrist_3_joint": -1.759645965996458e-14
+        }
+      },
+      "run_directory": "runs/test_001_learned"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "insufficient_text_contrast",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 12.67285943600018,
+      "backend": "gazebo_moveit",
+      "case_id": "test_002",
+      "part_id": "part_0011",
+      "truth": "defective",
+      "policy": "sequence_overhead",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 89,
+        "max_position_error_m": 0.00041438304859602504
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 8.473193964,
+        "executed_planned_joint_path_length_rad": 4.801043696102259,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 2.158626707103237e-15,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 4.824929175235602e-15,
+          "wrist_1_joint": -1.569999999999979,
+          "wrist_2_joint": -1.1452018614767292e-14,
+          "wrist_3_joint": -4.025509797918733e-15
+        }
+      },
+      "run_directory": "runs/test_002_sequence_overhead"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "insufficient_text_contrast",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 15.960720282999773,
+      "backend": "gazebo_moveit",
+      "case_id": "test_002",
+      "part_id": "part_0011",
+      "truth": "defective",
+      "policy": "sequence_side",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 119,
+        "max_position_error_m": 0.000925116413657888
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 11.411122581,
+        "executed_planned_joint_path_length_rad": 6.392179650206712,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.715210834040901e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.203382594793391e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.127184755284418e-15,
+          "wrist_3_joint": -7.230376245847189e-22
+        }
+      },
+      "run_directory": "runs/test_002_sequence_side"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "no_feasible_informative_view",
+      "views": 1,
+      "motion_attempts": 1,
+      "elapsed_seconds": 5.439396372999909,
+      "backend": "gazebo_moveit",
+      "case_id": "test_002",
+      "part_id": "part_0011",
+      "truth": "defective",
+      "policy": "geometric",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 1,
+        "sampled_collision_states": 33,
+        "max_position_error_m": 0.0007403139824157888
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 1
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [
+          null
+        ],
+        "selection_reasons": [
+          "no_feasible_informative_view"
+        ],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 3.132562536,
+        "executed_planned_joint_path_length_rad": 2.036289470563522,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.4441602909195248e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.203382703213608e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.127184538443983e-15,
+          "wrist_3_joint": -1.6988195798216728e-21
+        }
+      },
+      "run_directory": "runs/test_002_geometric"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "no_feasible_informative_view",
+      "views": 1,
+      "motion_attempts": 1,
+      "elapsed_seconds": 5.5098349079999025,
+      "backend": "gazebo_moveit",
+      "case_id": "test_002",
+      "part_id": "part_0011",
+      "truth": "defective",
+      "policy": "learned",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 1,
+        "sampled_collision_states": 33,
+        "max_position_error_m": 0.0005959571744899347
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 1
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [
+          null
+        ],
+        "selection_reasons": [
+          "no_feasible_informative_view"
+        ],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 3.129925181,
+        "executed_planned_joint_path_length_rad": 2.0359915640204167,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.3357400736709735e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.203382865843947e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.127184321603556e-15,
+          "wrist_3_joint": -1.4819791453245724e-21
+        }
+      },
+      "run_directory": "runs/test_002_learned"
+    },
+    {
+      "outcome": "ACCEPT",
+      "reason": "independent_views_agree",
+      "views": 2,
+      "motion_attempts": 2,
+      "elapsed_seconds": 7.48263264499974,
+      "backend": "gazebo_moveit",
+      "case_id": "test_003",
+      "part_id": "followup_part_003",
+      "truth": "acceptable",
+      "policy": "sequence_overhead",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 2,
+        "sampled_collision_states": 52,
+        "max_position_error_m": 0.0005887408850674911
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 0,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 4.898132754000001,
+        "executed_planned_joint_path_length_rad": 2.891487590142976,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 7.412170464198599e-17,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.156051040081579e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.207011069108801e-15,
+          "wrist_3_joint": -1.3822326470483e-16
+        }
+      },
+      "run_directory": "runs/test_003_sequence_overhead"
+    },
+    {
+      "outcome": "ACCEPT",
+      "reason": "independent_views_agree",
+      "views": 2,
+      "motion_attempts": 2,
+      "elapsed_seconds": 11.260026158000073,
+      "backend": "gazebo_moveit",
+      "case_id": "test_003",
+      "part_id": "followup_part_003",
+      "truth": "acceptable",
+      "policy": "sequence_side",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 2,
+        "sampled_collision_states": 82,
+        "max_position_error_m": 0.0006831753804946001
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 0,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 7.855345786,
+        "executed_planned_joint_path_length_rad": 4.494643234786479,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.52641438430989e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.2033825130869135e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.127184929953408e-15,
+          "wrist_3_joint": -1.851801017188805e-21
+        }
+      },
+      "run_directory": "runs/test_003_sequence_side"
+    },
+    {
+      "outcome": "ACCEPT",
+      "reason": "independent_views_agree",
+      "views": 2,
+      "motion_attempts": 2,
+      "elapsed_seconds": 12.579794665999998,
+      "backend": "gazebo_moveit",
+      "case_id": "test_003",
+      "part_id": "followup_part_003",
+      "truth": "acceptable",
+      "policy": "geometric",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 2,
+        "sampled_collision_states": 52,
+        "max_position_error_m": 0.0009399729368227682
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 1
+      },
+      "exit_code": 0,
+      "episode": {
+        "selected_views": [
+          "view_22"
+        ],
+        "selection_reasons": [
+          "visibility_and_motion_cost"
+        ],
+        "motion_previews": 6,
+        "rejected_previews": 2,
+        "successful_preview_planning_wall_seconds": 2.4646645309999258,
+        "executed_planned_duration_s": 4.89960021,
+        "executed_planned_joint_path_length_rad": 2.923209415367998,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.6610007254166255e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.2033825947933955e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.127184484233877e-15,
+          "wrist_3_joint": -1.1567184935789212e-21
+        }
+      },
+      "run_directory": "runs/test_003_geometric"
+    },
+    {
+      "outcome": "ACCEPT",
+      "reason": "independent_views_agree",
+      "views": 2,
+      "motion_attempts": 2,
+      "elapsed_seconds": 13.083153843000218,
+      "backend": "gazebo_moveit",
+      "case_id": "test_003",
+      "part_id": "followup_part_003",
+      "truth": "acceptable",
+      "policy": "learned",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 2,
+        "sampled_collision_states": 52,
+        "max_position_error_m": 0.0007170819625724246
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 1
+      },
+      "exit_code": 0,
+      "episode": {
+        "selected_views": [
+          "view_22"
+        ],
+        "selection_reasons": [
+          "learned_readability_and_motion_cost"
+        ],
+        "motion_previews": 6,
+        "rejected_previews": 2,
+        "successful_preview_planning_wall_seconds": 2.785000162000415,
+        "executed_planned_duration_s": 4.894836067,
+        "executed_planned_joint_path_length_rad": 2.919138066459833,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.7694209426651757e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.20338270321362e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.127185514225947e-15,
+          "wrist_3_joint": -6.146174073361689e-22
+        }
+      },
+      "run_directory": "runs/test_003_learned"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 12.712577488000079,
+      "backend": "gazebo_moveit",
+      "case_id": "test_004",
+      "part_id": "followup_part_004",
+      "truth": "acceptable",
+      "policy": "sequence_overhead",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 89,
+        "max_position_error_m": 0.000605492455435144
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 8.473008969,
+        "executed_planned_joint_path_length_rad": 4.802544983715023,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.8841300050919784e-17,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.191352395907706e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.147474731580757e-15,
+          "wrist_3_joint": -3.5135487059407085e-17
+        }
+      },
+      "run_directory": "runs/test_004_sequence_overhead"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 16.165428346000226,
+      "backend": "gazebo_moveit",
+      "case_id": "test_004",
+      "part_id": "followup_part_004",
+      "truth": "acceptable",
+      "policy": "sequence_side",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 119,
+        "max_position_error_m": 0.0007165198208608963
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 11.398474804000001,
+        "executed_planned_joint_path_length_rad": 6.389098192840984,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.4512461573922065e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.203382596761098e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.127185295222554e-15,
+          "wrist_3_joint": -1.333472637151855e-21
+        }
+      },
+      "run_directory": "runs/test_004_sequence_side"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 20.605258570999922,
+      "backend": "gazebo_moveit",
+      "case_id": "test_004",
+      "part_id": "followup_part_004",
+      "truth": "acceptable",
+      "policy": "geometric",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 60,
+        "max_position_error_m": 0.0005960623193121883
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 2
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [
+          "view_22",
+          "view_5"
+        ],
+        "selection_reasons": [
+          "visibility_and_motion_cost",
+          "visibility_and_motion_cost"
+        ],
+        "motion_previews": 12,
+        "rejected_previews": 4,
+        "successful_preview_planning_wall_seconds": 5.770172220000404,
+        "executed_planned_duration_s": 5.558094677,
+        "executed_planned_joint_path_length_rad": 3.040936746527293,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.147182450613446e-15,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 5.4708161080456964e-15,
+          "wrist_1_joint": -1.569999999999981,
+          "wrist_2_joint": -1.0362692618452163e-14,
+          "wrist_3_joint": -2.1393223044140043e-15
+        }
+      },
+      "run_directory": "runs/test_004_geometric"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 19.574493844000244,
+      "backend": "gazebo_moveit",
+      "case_id": "test_004",
+      "part_id": "followup_part_004",
+      "truth": "acceptable",
+      "policy": "learned",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 60,
+        "max_position_error_m": 0.0005189840843979807
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 2
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [
+          "view_22",
+          "view_5"
+        ],
+        "selection_reasons": [
+          "learned_readability_and_motion_cost",
+          "learned_readability_and_motion_cost"
+        ],
+        "motion_previews": 12,
+        "rejected_previews": 4,
+        "successful_preview_planning_wall_seconds": 5.268972589000441,
+        "executed_planned_duration_s": 5.559220545,
+        "executed_planned_joint_path_length_rad": 3.0428372673800586,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 2.690992789277856e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.203381781641759e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.1271858394866e-15,
+          "wrist_3_joint": -3.8672239247926836e-21
+        }
+      },
+      "run_directory": "runs/test_004_learned"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "text_component_clipped_or_background",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 12.462203254000087,
+      "backend": "gazebo_moveit",
+      "case_id": "test_005",
+      "part_id": "followup_part_005",
+      "truth": "defective",
+      "policy": "sequence_overhead",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 89,
+        "max_position_error_m": 0.0005832267325102696
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 8.481969244,
+        "executed_planned_joint_path_length_rad": 4.8006275016795605,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 6.480623359612744e-19,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.202970489547628e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.127881300970142e-15,
+          "wrist_3_joint": -1.20678953429746e-18
+        }
+      },
+      "run_directory": "runs/test_005_sequence_overhead"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "confirmation_required",
+      "views": 3,
+      "motion_attempts": 3,
+      "elapsed_seconds": 16.428850150000017,
+      "backend": "gazebo_moveit",
+      "case_id": "test_005",
+      "part_id": "followup_part_005",
+      "truth": "defective",
+      "policy": "sequence_side",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 3,
+        "sampled_collision_states": 119,
+        "max_position_error_m": 0.0006180299569170314
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 0
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [],
+        "selection_reasons": [],
+        "motion_previews": 0,
+        "rejected_previews": 0,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 11.427429973999999,
+        "executed_planned_joint_path_length_rad": 6.40262490631312,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 6.878753575524004e-15,
+          "shoulder_lift_joint": -1.5699999999999936,
+          "elbow_joint": 1.810747792612934e-15,
+          "wrist_1_joint": -1.5699999999999692,
+          "wrist_2_joint": -1.6535585355386417e-14,
+          "wrist_3_joint": -1.2827821971506903e-14
+        }
+      },
+      "run_directory": "runs/test_005_sequence_side"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "no_feasible_informative_view",
+      "views": 1,
+      "motion_attempts": 1,
+      "elapsed_seconds": 10.327178324000215,
+      "backend": "gazebo_moveit",
+      "case_id": "test_005",
+      "part_id": "followup_part_005",
+      "truth": "defective",
+      "policy": "geometric",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 1,
+        "sampled_collision_states": 33,
+        "max_position_error_m": 0.0007868251591241295
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 1
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [
+          null
+        ],
+        "selection_reasons": [
+          "no_feasible_informative_view"
+        ],
+        "motion_previews": 5,
+        "rejected_previews": 5,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 3.122642515,
+        "executed_planned_joint_path_length_rad": 2.0224618012352606,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.602318743440966e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.203382443677984e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.12718513315619e-15,
+          "wrist_3_joint": -1.502628435214123e-21
+        }
+      },
+      "run_directory": "runs/test_005_geometric"
+    },
+    {
+      "outcome": "ESCALATE",
+      "reason": "no_feasible_informative_view",
+      "views": 1,
+      "motion_attempts": 1,
+      "elapsed_seconds": 10.515817923999748,
+      "backend": "gazebo_moveit",
+      "case_id": "test_005",
+      "part_id": "followup_part_005",
+      "truth": "defective",
+      "policy": "learned",
+      "audit": {
+        "passed": true,
+        "errors": [],
+        "verified_motions": 1,
+        "sampled_collision_states": 33,
+        "max_position_error_m": 0.00024896924129313395
+      },
+      "decision_audit": {
+        "passed": true,
+        "errors": [],
+        "selection_events": 1
+      },
+      "exit_code": 3,
+      "episode": {
+        "selected_views": [
+          null
+        ],
+        "selection_reasons": [
+          "no_feasible_informative_view"
+        ],
+        "motion_previews": 5,
+        "rejected_previews": 5,
+        "successful_preview_planning_wall_seconds": 0,
+        "executed_planned_duration_s": 3.122811818,
+        "executed_planned_joint_path_length_rad": 2.023163074964832,
+        "initial_joint_state": {
+          "shoulder_pan_joint": 1.4441602909195248e-21,
+          "shoulder_lift_joint": -1.5699999999999954,
+          "elbow_joint": 6.203382757423715e-15,
+          "wrist_1_joint": -1.5699999999999825,
+          "wrist_2_joint": -9.12718508054507e-15,
+          "wrist_3_joint": -1.1567184935789206e-21
+        }
+      },
+      "run_directory": "runs/test_005_learned"
+    }
+  ],
+  "summary": {
+    "policies": {
+      "sequence_overhead": {
+        "cases": 6,
+        "acceptable_cases": 3,
+        "defective_cases": 3,
+        "outcomes": {
+          "ESCALATE": 5,
+          "ACCEPT": 1
+        },
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "correct_definitive_decisions": 1,
+        "correct_definitive_fraction": 0.16666666666666666,
+        "escalation_fraction": 0.8333333333333334,
+        "error_fraction": 0.0,
+        "mean_views": 2.8333333333333335,
+        "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+        "correct_definitive_wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ],
+        "false_accept_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "false_reject_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "mean_inspection_seconds": 11.81907498999999,
+        "median_inspection_seconds": 12.69271846200013
+      },
+      "sequence_side": {
+        "cases": 6,
+        "acceptable_cases": 3,
+        "defective_cases": 3,
+        "outcomes": {
+          "ESCALATE": 5,
+          "ACCEPT": 1
+        },
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "correct_definitive_decisions": 1,
+        "correct_definitive_fraction": 0.16666666666666666,
+        "escalation_fraction": 0.8333333333333334,
+        "error_fraction": 0.0,
+        "mean_views": 2.8333333333333335,
+        "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+        "correct_definitive_wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ],
+        "false_accept_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "false_reject_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "mean_inspection_seconds": 15.361838424499942,
+        "median_inspection_seconds": 16.152276405000066
+      },
+      "geometric": {
+        "cases": 6,
+        "acceptable_cases": 3,
+        "defective_cases": 3,
+        "outcomes": {
+          "ESCALATE": 5,
+          "ACCEPT": 1
+        },
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "correct_definitive_decisions": 1,
+        "correct_definitive_fraction": 0.16666666666666666,
+        "escalation_fraction": 0.8333333333333334,
+        "error_fraction": 0.0,
+        "mean_views": 2.1666666666666665,
+        "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+        "correct_definitive_wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ],
+        "false_accept_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "false_reject_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "mean_inspection_seconds": 15.460980190000024,
+        "median_inspection_seconds": 16.07583036899996
+      },
+      "learned": {
+        "cases": 6,
+        "acceptable_cases": 3,
+        "defective_cases": 3,
+        "outcomes": {
+          "ESCALATE": 5,
+          "ACCEPT": 1
+        },
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "correct_definitive_decisions": 1,
+        "correct_definitive_fraction": 0.16666666666666666,
+        "escalation_fraction": 0.8333333333333334,
+        "error_fraction": 0.0,
+        "mean_views": 2.1666666666666665,
+        "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+        "correct_definitive_wilson95": [
+          0.030053369748306635,
+          0.5635028221864702
+        ],
+        "false_accept_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "false_reject_wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ],
+        "mean_inspection_seconds": 15.86965562650001,
+        "median_inspection_seconds": 16.32882384350023
+      }
+    },
+    "learned_minus_baseline": {
+      "sequence_overhead": {
+        "paired_scenes": 6,
+        "correct_decision_fraction_difference": 0.0,
+        "paired_scene_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "scope": "small-scene descriptive interval; not proof of general superiority"
+      },
+      "sequence_side": {
+        "paired_scenes": 6,
+        "correct_decision_fraction_difference": 0.0,
+        "paired_scene_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "scope": "small-scene descriptive interval; not proof of general superiority"
+      },
+      "geometric": {
+        "paired_scenes": 6,
+        "correct_decision_fraction_difference": 0.0,
+        "paired_scene_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "scope": "small-scene descriptive interval; not proof of general superiority"
+      }
+    }
+  },
+  "matching_initial_states": true
+}

@@ -1,0 +1,12 @@
+{
+  "marking_kind": "text",
+  "expected_text": "AVQ-0427",
+  "selection_policy": "next_best_view",
+  "candidate_mode": "hemisphere",
+  "candidate_radius_m": 0.34,
+  "max_views": 3,
+  "min_confirmations": 2,
+  "max_episode_seconds": 100.0,
+  "max_candidate_previews": 6,
+  "camera_positions": [[0.50,-0.18,0.54],[0.50,0.18,0.54],[0.36,0.0,0.52],[0.64,0.0,0.52],[0.50,0.0,0.60]]
+}

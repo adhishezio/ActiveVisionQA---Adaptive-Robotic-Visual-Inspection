@@ -1,5 +1,10 @@
 # Active viewpoint selection: the Physical AI controller
 
+This guide records the original 13 November model-based baseline. The
+[advanced extension](ADVANCED.md), verified in December, adds generated
+viewpoints, a trained PyTorch view ranker, multi-view agreement and a live
+dashboard. The dated baseline below remains available for comparison.
+
 The core task is now an evidence/action loop: inspect, decide whether more evidence is needed, choose a useful reachable camera goal, plan/execute it, and inspect the new observation. OCR supplies one inspection measurement. The new controller chooses among five configured camera poses instead of always advancing through a fixed list.
 
 This implementation is a **model-based next-best-view baseline** using known workcell geometry and actual MoveIt motion previews. Its utility is not learned, and neither PyTorch nor a vision-language model is used. The existing trained OpenCV OCR can later be replaced independently of the action-selection interface.

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ActiveVisionQA · Inspection</title><link rel="stylesheet" href="/dashboard.css"><script src="/dashboard.js" defer></script></head>
+<body>
+<header><div class="brand"><span class="mark">AV</span><div><h1>ActiveVisionQA</h1><p>Robotic visual inspection</p></div></div><div class="connection"><span id="connection-dot"></span><span id="connection">Connecting</span><span class="badge">SIMULATION</span></div></header>
+<main>
+<aside>
+<h2>Inspection task</h2><p class="muted">UR5e · Eye-in-hand RGB camera</p>
+<label for="scenario">Workcell condition</label><select id="scenario"><option value="top_occluded">Front, back + overhead blocked</option><option value="all_occluded">Front + back blocked</option><option value="occluded">Front blocked</option><option value="clear">Clear marking</option><option value="wrong_id">Wrong identifier</option><option value="covered">Marking fully covered</option></select>
+<label class="check"><input type="checkbox" id="learned" checked> Use trained view model</label>
+<label class="check"><input type="checkbox" id="gui"> Open Gazebo window</label>
+<button id="start">Start inspection</button><button id="stop" class="secondary" disabled>Stop simulation</button>
+<p id="control-error" role="alert"></p>
+<div class="task-details"><h3>Decision requirements</h3><p id="decision-requirements">Two matching observations from distinct viewpoints. At most three observations per task.</p><p>Every movement is planned and checked. Contradictory readings go to review.</p></div>
+<a id="report" class="report-link hidden" target="_blank" rel="noopener">Open evidence report ↗</a>
+<p class="footnote">Local simulation prototype. Known workcell geometry; real hardware operation is not enabled.</p>
+</aside>
+<div class="workspace">
+<section class="metrics"><div><span>Task state</span><strong id="status">Idle</strong></div><div><span>Observations</span><strong id="views">0 / 3</strong></div><div><span>View agreement</span><strong id="agreement">0 / 2</strong></div><div><span>Decision</span><strong id="outcome">Waiting</strong></div></section>
+<section class="camera-panel"><div class="panel-title"><h2>Inspection camera</h2><span id="camera-status">No active camera</span></div><div class="camera"><img id="camera-image" class="hidden" alt="Live inspection camera from the simulated robot"><div id="camera-empty"><span class="crosshair">+</span><h3>Ready for an inspection</h3><p>Start a task to connect to the workcell and view camera evidence.</p></div><span id="camera-frame" class="camera-frame"></span></div><div id="decision-reason" class="decision-reason">The arm remains still while candidate motions are previewed.</div></section>
+<section class="observations"><div class="panel-title"><h2>Recorded observations</h2><span>Captured after verified movement</span></div><div id="observations" class="observation-grid"><p class="muted">No observations yet.</p></div></section>
+<section class="candidates"><div class="panel-title"><h2>Next viewpoint</h2><span id="selected">No selection yet</span></div><p class="muted">Neural scores rank candidate readability and are uncalibrated. Motion and inspection gates remain separate.</p><div class="table-scroll"><table><thead><tr><th>Goal</th><th>Visible</th><th>Neural score</th><th>Planned time</th><th>Utility</th><th>Status</th></tr></thead><tbody id="candidate-rows"></tbody></table></div></section>
+<section class="timeline"><div class="panel-title"><h2>Activity</h2><span id="run-id">No recording</span></div><ol id="timeline"></ol></section>
+</div>
+</main>
+</body></html>

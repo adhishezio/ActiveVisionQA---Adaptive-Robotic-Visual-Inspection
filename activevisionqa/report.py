@@ -33,10 +33,11 @@ def render_report(directory: str | Path) -> Path:
                                   f"<td>{fmt(candidate.get('predicted_visible_fraction'))}</td>"
                                   f"<td>{fmt(candidate.get('projected_min_label_edge_px'))}</td>"
                                   f"<td>{fmt(checks.get('planned_duration_s'))}</td>"
+                                  f"<td>{fmt(candidate.get('readability_score_uncalibrated'))}</td>"
                                   f"<td>{fmt(candidate.get('score'))}</td><td>{esc(candidate['reason'])}</td></tr>")
             decisions.append(f"<section><h2>Next-view selection: {esc(event.get('selected') or 'escalate')}</h2>"
                              f"<p>Observation: {esc(event.get('evidence_reason'))}. Geometry source: {esc(event.get('context_source'))}.</p>"
-                             "<table><tr><th>Candidate</th><th>Predicted visible fraction</th><th>Label edge px</th><th>Planned seconds</th><th>Utility</th><th>Status</th></tr>"
+                             "<table><tr><th>Candidate</th><th>Predicted visible fraction</th><th>Label edge px</th><th>Planned seconds</th><th>Neural score (uncalibrated)</th><th>Utility</th><th>Status</th></tr>"
                              +"".join(candidates)+"</table><p>Visibility is a known-box estimate, not measured readability. "
                              "Motion previews do not execute the robot; the chosen goal is replanned before execution.</p></section>")
         if event.get("image"):

@@ -48,9 +48,11 @@ def main(argv: list[str] | None = None) -> int:
     robot = sub.add_parser("robot", help="Inspect using an already running Gazebo/MoveIt workcell")
     robot.add_argument("--output", type=Path)
     robot.add_argument("--scenario", default="occluded", choices=WORLD_SCENARIOS)
-    robot.add_argument("--max-views", type=int, choices=range(1, 6))
+    robot.add_argument("--max-views", type=int, choices=range(1, 9))
     robot.add_argument("--policy", choices=["sequence", "next_best_view"])
     robot.add_argument("--ocr-model", type=Path, help="Trained OCR bundle directory for text workcells")
+    robot.add_argument("--view-model", type=Path, help="Exported PyTorch-trained view-ranking model JSON")
+    robot.add_argument("--live-preview", action="store_true", help="Save throttled camera previews for the local dashboard")
     robot.add_argument("--ocr-backend", choices=["svm", "template"], default="svm")
     for command in (fixture, benchmark, robot):
         command.add_argument("--config", type=Path, dest="command_config")
@@ -76,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if result["outcome"] not in ("ERROR",) else 2
     if args.command == "robot":
         from .ros_backend import run_robot
-        return run_robot(config, output, args.scenario, args.ocr_model, args.ocr_backend)
+        return run_robot(config, output, args.scenario, args.ocr_model, args.ocr_backend, args.view_model, args.live_preview)
     output.mkdir(parents=True, exist_ok=False)
     records = {"fixed_view": [], "active": []}
     for policy, max_views in (("fixed_view", 1), ("active", 2)):
