@@ -5,6 +5,10 @@ camera, reads a part identifier, and moves to another viewpoint when the image
 is blocked or inconclusive. Each run records the observations, motion checks
 and inspection decision.
 
+The final simulation milestone is **0.3.0**. Start with the
+[release scope and results](docs/RELEASE.md), [local runbook](docs/RUNBOOK.md)
+or [recorded walkthrough](docs/release/demo.webm).
+
 Built with Python, ROS 2 Jazzy, Gazebo Harmonic, MoveIt 2 and OpenCV. The camera
 is attached to the robot tool. The baseline uses five configured viewpoints.
 The advanced version samples 22 goals, optionally ranks them with a
@@ -110,12 +114,19 @@ falls back to the geometric utility. VLMs and real hardware are not used.
 
 ## Recorded checks
 
-The 10 December tray comparison ran five policies on three held-out layouts
+The final 0.3.0 evaluation ran three policies on eight fresh held-out layouts
+(24 robot episodes). Geometry and learned selection each resolved all six
+observable cases and escalated both sealed cases; the fixed sequence resolved
+two cases and escalated six. All episode audits passed. Learned ranking tied
+geometry on decisions. The local suite now has 169 passing tests.
+[Final results, walkthrough and scope](docs/RELEASE.md).
+
+The earlier 10 December tray comparison ran five policies on three held-out layouts
 (15 robot episodes). Geometry and both neural rankers accepted the easy part,
 rejected the wrong part in the hard tray, and escalated the sealed tray. Both
 fixed sequences remained inconclusive on the hard tray. All motion, image and
 decision audits passed. Retraining did not improve the robot's decisions over
-geometry or the prior model on this small set. The current local checks passed
+geometry or the prior model on this small set. That increment passed
 158 unit/interface tests, colcon build and five original simulator regressions.
 [Tray results and limits](docs/TRAY_INSPECTION.md#recorded-verification--10-december-2026).
 

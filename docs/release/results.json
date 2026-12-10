@@ -1,0 +1,156 @@
+{
+  "version": "0.3.0",
+  "date": "2026-12-10",
+  "scope": "completed local simulation prototype",
+  "plan_seed": 20261213,
+  "scene_count": 8,
+  "robot_episodes": 24,
+  "policies": [
+    "sequence_overhead",
+    "geometric",
+    "learned"
+  ],
+  "class_denominators": {
+    "matching_parts": 4,
+    "wrong_parts": 4
+  },
+  "sealed_scenes": 2,
+  "model_sha256": "88df7d6a5be81d4b2fef4c0f9f3b28a5931a522664eb590ca4bd3e90be679b6d",
+  "neural_model_refitted": false,
+  "all_motion_image_decision_audits_passed": true,
+  "matched_initial_states": true,
+  "policies_summary": {
+    "sequence_overhead": {
+      "cases": 8,
+      "acceptable_cases": 4,
+      "defective_cases": 4,
+      "outcomes": {
+        "ACCEPT": 1,
+        "REJECT": 1,
+        "ESCALATE": 6
+      },
+      "false_accepts": 0,
+      "false_rejects": 0,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.0,
+      "correct_definitive_decisions": 2,
+      "correct_definitive_fraction": 0.25,
+      "escalation_fraction": 0.75,
+      "error_fraction": 0.0,
+      "mean_views": 3.0,
+      "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+      "correct_definitive_wilson95": [
+        0.071479212752109,
+        0.5907245696898311
+      ],
+      "false_accept_wilson95": [
+        0.0,
+        0.4898908364545973
+      ],
+      "false_reject_wilson95": [
+        0.0,
+        0.4898908364545973
+      ],
+      "mean_inspection_seconds": 12.818465606750124,
+      "median_inspection_seconds": 12.896308239999598
+    },
+    "geometric": {
+      "cases": 8,
+      "acceptable_cases": 4,
+      "defective_cases": 4,
+      "outcomes": {
+        "ACCEPT": 3,
+        "REJECT": 3,
+        "ESCALATE": 2
+      },
+      "false_accepts": 0,
+      "false_rejects": 0,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.0,
+      "correct_definitive_decisions": 6,
+      "correct_definitive_fraction": 0.75,
+      "escalation_fraction": 0.25,
+      "error_fraction": 0.0,
+      "mean_views": 2.5,
+      "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+      "correct_definitive_wilson95": [
+        0.40927543031016883,
+        0.9285207872478909
+      ],
+      "false_accept_wilson95": [
+        0.0,
+        0.4898908364545973
+      ],
+      "false_reject_wilson95": [
+        0.0,
+        0.4898908364545973
+      ],
+      "mean_inspection_seconds": 18.520052690625334,
+      "median_inspection_seconds": 20.143307870500394
+    },
+    "learned": {
+      "cases": 8,
+      "acceptable_cases": 4,
+      "defective_cases": 4,
+      "outcomes": {
+        "ACCEPT": 3,
+        "REJECT": 3,
+        "ESCALATE": 2
+      },
+      "false_accepts": 0,
+      "false_rejects": 0,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.0,
+      "correct_definitive_decisions": 6,
+      "correct_definitive_fraction": 0.75,
+      "escalation_fraction": 0.25,
+      "error_fraction": 0.0,
+      "mean_views": 2.5,
+      "latency_scope": "planning/previews/execution/inspection; startup/readiness excluded",
+      "correct_definitive_wilson95": [
+        0.40927543031016883,
+        0.9285207872478909
+      ],
+      "false_accept_wilson95": [
+        0.0,
+        0.4898908364545973
+      ],
+      "false_reject_wilson95": [
+        0.0,
+        0.4898908364545973
+      ],
+      "mean_inspection_seconds": 18.406450407625243,
+      "median_inspection_seconds": 19.996754693500407
+    }
+  },
+  "paired_scene_comparison": {
+    "sequence_overhead": {
+      "paired_scenes": 8,
+      "correct_decision_fraction_difference": 0.5,
+      "paired_scene_bootstrap95": [
+        0.125,
+        0.875
+      ],
+      "scope": "small-scene descriptive interval; not proof of general superiority"
+    },
+    "geometric": {
+      "paired_scenes": 8,
+      "correct_decision_fraction_difference": 0.0,
+      "paired_scene_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "scope": "small-scene descriptive interval; not proof of general superiority"
+    }
+  },
+  "conclusion": "adaptive selection resolved all six observable cases; both sealed cases escalated; no neural decision benefit over geometry",
+  "limitations": [
+    "eight same-family synthetic scene groups",
+    "known static registered boxes",
+    "same synthetic font",
+    "uncalibrated ranking scores",
+    "single-run times exclude startup; desktop load uncontrolled",
+    "no second-machine installation check",
+    "no real-image or hardware validation"
+  ]
+}

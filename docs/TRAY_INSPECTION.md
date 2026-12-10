@@ -1,5 +1,9 @@
 # Incoming-part inspection in a transport tray
 
+The [final simulation release](RELEASE.md) adds an eight-scene frozen-model
+evaluation and a recorded walkthrough. The three-scene curriculum experiment
+below remains separate historical evidence.
+
 This scenario represents checking an incoming machined part's identifier
 against the expected part ID while it remains in a reusable transport tray.
 Tray walls, packing posts, a neighbouring part and a top brace obstruct the

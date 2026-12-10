@@ -1,0 +1,2454 @@
+{
+  "schema_version": 1,
+  "seed": 20261213,
+  "feature_version": "avqa_view_geometry_v1",
+  "cases": [
+    {
+      "case_id": "test_000",
+      "part_id": "release_20261213_part_0000",
+      "split": "test",
+      "scenario": "custom",
+      "config": {
+        "scene_seed": 20262222,
+        "roi_inset_px": 8,
+        "candidate_mode": "hemisphere",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 2,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.4983816833918076,
+            -0.06880463034301192,
+            0.3106122300021689,
+            0.2,
+            0.012,
+            0.22122446000433785
+          ],
+          [
+            0.4983816833918076,
+            0.06704568125364958,
+            0.3106122300021689,
+            0.2,
+            0.012,
+            0.22122446000433785
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-6654",
+        "surface_text": "AVQ-6654",
+        "marking_yaw_rad": -0.06286416372643518,
+        "light_scale": 0.7111539724685596,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 4,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.4983816833918076,
+          -0.0008794745446811629,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.4983816833918076,
+            -0.18087947454468115,
+            0.54
+          ],
+          [
+            0.4983816833918076,
+            0.17912052545531884,
+            0.54
+          ],
+          [
+            0.3583816833918076,
+            -0.0008794745446811629,
+            0.52
+          ],
+          [
+            0.6383816833918076,
+            -0.0008794745446811629,
+            0.52
+          ],
+          [
+            0.4983816833918076,
+            -0.0008794745446811629,
+            0.6
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "capture_config": {
+        "scene_seed": 20262222,
+        "roi_inset_px": 8,
+        "candidate_mode": "fixed",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 1,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.4983816833918076,
+            -0.06880463034301192,
+            0.3106122300021689,
+            0.2,
+            0.012,
+            0.22122446000433785
+          ],
+          [
+            0.4983816833918076,
+            0.06704568125364958,
+            0.3106122300021689,
+            0.2,
+            0.012,
+            0.22122446000433785
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-6654",
+        "surface_text": "AVQ-6654",
+        "marking_yaw_rad": -0.06286416372643518,
+        "light_scale": 0.7111539724685596,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 8,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.4983816833918076,
+          -0.0008794745446811629,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.4983817,
+            -0.1808795,
+            0.54
+          ],
+          [
+            0.4983817,
+            0.1791205,
+            0.54
+          ],
+          [
+            0.3583817,
+            -0.0008795,
+            0.52
+          ],
+          [
+            0.6383817,
+            -0.0008795,
+            0.52
+          ],
+          [
+            0.4983817,
+            -0.0008795,
+            0.6
+          ],
+          [
+            0.3438451,
+            0.1536571,
+            0.5024551
+          ],
+          [
+            0.3438451,
+            -0.1554161,
+            0.5024551
+          ],
+          [
+            0.3546915,
+            -0.0008795,
+            0.5501446
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "truth": "acceptable",
+      "difficulty": "tray_easy",
+      "layout_seed": 20262222,
+      "requested_behavior": "ACCEPT"
+    },
+    {
+      "case_id": "test_001",
+      "part_id": "release_20261213_part_0001",
+      "split": "test",
+      "scenario": "custom",
+      "config": {
+        "scene_seed": 20263231,
+        "roi_inset_px": 8,
+        "candidate_mode": "hemisphere",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 2,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.50738501748041,
+            -0.06581954482216315,
+            0.30758754451015646,
+            0.2,
+            0.012,
+            0.215175089020313
+          ],
+          [
+            0.50738501748041,
+            0.07124925440647933,
+            0.30758754451015646,
+            0.2,
+            0.012,
+            0.215175089020313
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-2864",
+        "surface_text": "AVQ-2860",
+        "marking_yaw_rad": 0.0012978060325408158,
+        "light_scale": 0.763251276975627,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 4,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.50738501748041,
+          0.00271485479215809,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.50738501748041,
+            -0.17728514520784192,
+            0.54
+          ],
+          [
+            0.50738501748041,
+            0.18271485479215807,
+            0.54
+          ],
+          [
+            0.36738501748040997,
+            0.00271485479215809,
+            0.52
+          ],
+          [
+            0.64738501748041,
+            0.00271485479215809,
+            0.52
+          ],
+          [
+            0.50738501748041,
+            0.00271485479215809,
+            0.6
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "capture_config": {
+        "scene_seed": 20263231,
+        "roi_inset_px": 8,
+        "candidate_mode": "fixed",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 1,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.50738501748041,
+            -0.06581954482216315,
+            0.30758754451015646,
+            0.2,
+            0.012,
+            0.215175089020313
+          ],
+          [
+            0.50738501748041,
+            0.07124925440647933,
+            0.30758754451015646,
+            0.2,
+            0.012,
+            0.215175089020313
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-2864",
+        "surface_text": "AVQ-2860",
+        "marking_yaw_rad": 0.0012978060325408158,
+        "light_scale": 0.763251276975627,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 8,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.50738501748041,
+          0.00271485479215809,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.507385,
+            -0.1772851,
+            0.54
+          ],
+          [
+            0.507385,
+            0.1827149,
+            0.54
+          ],
+          [
+            0.367385,
+            0.0027149,
+            0.52
+          ],
+          [
+            0.647385,
+            0.0027149,
+            0.52
+          ],
+          [
+            0.507385,
+            0.0027149,
+            0.6
+          ],
+          [
+            0.3528484,
+            0.1572515,
+            0.5024551
+          ],
+          [
+            0.3528484,
+            -0.1518218,
+            0.5024551
+          ],
+          [
+            0.3636948,
+            0.0027149,
+            0.5501446
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "truth": "defective",
+      "difficulty": "tray_easy",
+      "layout_seed": 20263231,
+      "requested_behavior": "REJECT"
+    },
+    {
+      "case_id": "test_002",
+      "part_id": "release_20261213_part_0002",
+      "split": "test",
+      "scenario": "custom",
+      "config": {
+        "scene_seed": 20264240,
+        "roi_inset_px": 8,
+        "candidate_mode": "hemisphere",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 2,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.49232643507248736,
+            -0.06755417587025798,
+            0.3107784553528953,
+            0.2,
+            0.012,
+            0.22155691070579064
+          ],
+          [
+            0.49232643507248736,
+            0.07188597392583047,
+            0.3107784553528953,
+            0.2,
+            0.012,
+            0.22155691070579064
+          ],
+          [
+            0.6023264350724874,
+            0.0021658990277862444,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.4936749478532572,
+            0.0021658990277862444,
+            0.4423438029774577,
+            0.11,
+            0.085,
+            0.012
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-1479",
+        "surface_text": "AVQ-1479",
+        "marking_yaw_rad": 0.04207992085790768,
+        "light_scale": 1.0351510480407207,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 4,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.49232643507248736,
+          0.0021658990277862444,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.49232643507248736,
+            -0.17783410097221375,
+            0.54
+          ],
+          [
+            0.49232643507248736,
+            0.18216589902778624,
+            0.54
+          ],
+          [
+            0.35232643507248734,
+            0.0021658990277862444,
+            0.52
+          ],
+          [
+            0.6323264350724874,
+            0.0021658990277862444,
+            0.52
+          ],
+          [
+            0.49232643507248736,
+            0.0021658990277862444,
+            0.6
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "capture_config": {
+        "scene_seed": 20264240,
+        "roi_inset_px": 8,
+        "candidate_mode": "fixed",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 1,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.49232643507248736,
+            -0.06755417587025798,
+            0.3107784553528953,
+            0.2,
+            0.012,
+            0.22155691070579064
+          ],
+          [
+            0.49232643507248736,
+            0.07188597392583047,
+            0.3107784553528953,
+            0.2,
+            0.012,
+            0.22155691070579064
+          ],
+          [
+            0.6023264350724874,
+            0.0021658990277862444,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.4936749478532572,
+            0.0021658990277862444,
+            0.4423438029774577,
+            0.11,
+            0.085,
+            0.012
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-1479",
+        "surface_text": "AVQ-1479",
+        "marking_yaw_rad": 0.04207992085790768,
+        "light_scale": 1.0351510480407207,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 8,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.49232643507248736,
+          0.0021658990277862444,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.4923264,
+            -0.1778341,
+            0.54
+          ],
+          [
+            0.4923264,
+            0.1821659,
+            0.54
+          ],
+          [
+            0.3523264,
+            0.0021659,
+            0.52
+          ],
+          [
+            0.6323264,
+            0.0021659,
+            0.52
+          ],
+          [
+            0.4923264,
+            0.0021659,
+            0.6
+          ],
+          [
+            0.3377898,
+            0.1567025,
+            0.5024551
+          ],
+          [
+            0.3377898,
+            -0.1523707,
+            0.5024551
+          ],
+          [
+            0.3486362,
+            0.0021659,
+            0.5501446
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "truth": "acceptable",
+      "difficulty": "tray_medium",
+      "layout_seed": 20264240,
+      "requested_behavior": "ACCEPT"
+    },
+    {
+      "case_id": "test_003",
+      "part_id": "release_20261213_part_0003",
+      "split": "test",
+      "scenario": "custom",
+      "config": {
+        "scene_seed": 20265249,
+        "roi_inset_px": 8,
+        "candidate_mode": "hemisphere",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 2,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.49919966321357384,
+            -0.07470419903403726,
+            0.3112446670493225,
+            0.2,
+            0.012,
+            0.22248933409864502
+          ],
+          [
+            0.49919966321357384,
+            0.06571768816664365,
+            0.3112446670493225,
+            0.2,
+            0.012,
+            0.22248933409864502
+          ],
+          [
+            0.6091996632135739,
+            -0.004493255433696796,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.5031710093321909,
+            -0.004493255433696796,
+            0.4438468561054596,
+            0.11,
+            0.085,
+            0.012
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-3659",
+        "surface_text": "AVQ-3650",
+        "marking_yaw_rad": -0.06865076150961567,
+        "light_scale": 0.6999415933569841,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 4,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.49919966321357384,
+          -0.004493255433696796,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.49919966321357384,
+            -0.1844932554336968,
+            0.54
+          ],
+          [
+            0.49919966321357384,
+            0.1755067445663032,
+            0.54
+          ],
+          [
+            0.3591996632135738,
+            -0.004493255433696796,
+            0.52
+          ],
+          [
+            0.6391996632135739,
+            -0.004493255433696796,
+            0.52
+          ],
+          [
+            0.49919966321357384,
+            -0.004493255433696796,
+            0.6
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "capture_config": {
+        "scene_seed": 20265249,
+        "roi_inset_px": 8,
+        "candidate_mode": "fixed",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 1,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.49919966321357384,
+            -0.07470419903403726,
+            0.3112446670493225,
+            0.2,
+            0.012,
+            0.22248933409864502
+          ],
+          [
+            0.49919966321357384,
+            0.06571768816664365,
+            0.3112446670493225,
+            0.2,
+            0.012,
+            0.22248933409864502
+          ],
+          [
+            0.6091996632135739,
+            -0.004493255433696796,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.5031710093321909,
+            -0.004493255433696796,
+            0.4438468561054596,
+            0.11,
+            0.085,
+            0.012
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-3659",
+        "surface_text": "AVQ-3650",
+        "marking_yaw_rad": -0.06865076150961567,
+        "light_scale": 0.6999415933569841,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 8,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.49919966321357384,
+          -0.004493255433696796,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.4991997,
+            -0.1844933,
+            0.54
+          ],
+          [
+            0.4991997,
+            0.1755067,
+            0.54
+          ],
+          [
+            0.3591997,
+            -0.0044933,
+            0.52
+          ],
+          [
+            0.6391997,
+            -0.0044933,
+            0.52
+          ],
+          [
+            0.4991997,
+            -0.0044933,
+            0.6
+          ],
+          [
+            0.344663,
+            0.1500434,
+            0.5024551
+          ],
+          [
+            0.344663,
+            -0.1590299,
+            0.5024551
+          ],
+          [
+            0.3555095,
+            -0.0044933,
+            0.5501446
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "truth": "defective",
+      "difficulty": "tray_medium",
+      "layout_seed": 20265249,
+      "requested_behavior": "REJECT"
+    },
+    {
+      "case_id": "test_004",
+      "part_id": "release_20261213_part_0004",
+      "split": "test",
+      "scenario": "custom",
+      "config": {
+        "scene_seed": 20266258,
+        "roi_inset_px": 8,
+        "candidate_mode": "hemisphere",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 2,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.498996445353802,
+            -0.07013828541852901,
+            0.3086461126986011,
+            0.2,
+            0.012,
+            0.21729222539720225
+          ],
+          [
+            0.498996445353802,
+            0.0647777406453926,
+            0.3086461126986011,
+            0.2,
+            0.012,
+            0.21729222539720225
+          ],
+          [
+            0.608996445353802,
+            -0.002680272386568212,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.5010536890714578,
+            -0.002680272386568212,
+            0.44029484951780695,
+            0.11,
+            0.085,
+            0.012
+          ],
+          [
+            0.388996445353802,
+            -0.002680272386568212,
+            0.22749999999999998,
+            0.012,
+            0.22,
+            0.055
+          ],
+          [
+            0.388996445353802,
+            -0.0946802723865682,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.388996445353802,
+            0.08931972761343179,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.658996445353802,
+            0.042319727613431786,
+            0.27,
+            0.055,
+            0.07,
+            0.14
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-8806",
+        "surface_text": "AVQ-8806",
+        "marking_yaw_rad": -0.025490235794306773,
+        "light_scale": 1.1361000504764367,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 4,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.498996445353802,
+          -0.002680272386568212,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.498996445353802,
+            -0.1826802723865682,
+            0.54
+          ],
+          [
+            0.498996445353802,
+            0.1773197276134318,
+            0.54
+          ],
+          [
+            0.358996445353802,
+            -0.002680272386568212,
+            0.52
+          ],
+          [
+            0.6389964453538021,
+            -0.002680272386568212,
+            0.52
+          ],
+          [
+            0.498996445353802,
+            -0.002680272386568212,
+            0.6
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "capture_config": {
+        "scene_seed": 20266258,
+        "roi_inset_px": 8,
+        "candidate_mode": "fixed",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 1,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.498996445353802,
+            -0.07013828541852901,
+            0.3086461126986011,
+            0.2,
+            0.012,
+            0.21729222539720225
+          ],
+          [
+            0.498996445353802,
+            0.0647777406453926,
+            0.3086461126986011,
+            0.2,
+            0.012,
+            0.21729222539720225
+          ],
+          [
+            0.608996445353802,
+            -0.002680272386568212,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.5010536890714578,
+            -0.002680272386568212,
+            0.44029484951780695,
+            0.11,
+            0.085,
+            0.012
+          ],
+          [
+            0.388996445353802,
+            -0.002680272386568212,
+            0.22749999999999998,
+            0.012,
+            0.22,
+            0.055
+          ],
+          [
+            0.388996445353802,
+            -0.0946802723865682,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.388996445353802,
+            0.08931972761343179,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.658996445353802,
+            0.042319727613431786,
+            0.27,
+            0.055,
+            0.07,
+            0.14
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-8806",
+        "surface_text": "AVQ-8806",
+        "marking_yaw_rad": -0.025490235794306773,
+        "light_scale": 1.1361000504764367,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 8,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.498996445353802,
+          -0.002680272386568212,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.4989964,
+            -0.1826803,
+            0.54
+          ],
+          [
+            0.4989964,
+            0.1773197,
+            0.54
+          ],
+          [
+            0.3589964,
+            -0.0026803,
+            0.52
+          ],
+          [
+            0.6389964,
+            -0.0026803,
+            0.52
+          ],
+          [
+            0.4989964,
+            -0.0026803,
+            0.6
+          ],
+          [
+            0.3444598,
+            0.1518564,
+            0.5024551
+          ],
+          [
+            0.3444598,
+            -0.1572169,
+            0.5024551
+          ],
+          [
+            0.3553062,
+            -0.0026803,
+            0.5501446
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "truth": "acceptable",
+      "difficulty": "tray_hard",
+      "layout_seed": 20266258,
+      "requested_behavior": "ACCEPT"
+    },
+    {
+      "case_id": "test_005",
+      "part_id": "release_20261213_part_0005",
+      "split": "test",
+      "scenario": "custom",
+      "config": {
+        "scene_seed": 20267267,
+        "roi_inset_px": 8,
+        "candidate_mode": "hemisphere",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 2,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.5064193439793085,
+            -0.07704496226083961,
+            0.3077370600706019,
+            0.2,
+            0.012,
+            0.21547412014120387
+          ],
+          [
+            0.5064193439793085,
+            0.0689244481713175,
+            0.3077370600706019,
+            0.2,
+            0.012,
+            0.21547412014120387
+          ],
+          [
+            0.6164193439793085,
+            -0.004060257044761052,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.5015869913903533,
+            -0.004060257044761052,
+            0.43664835538161484,
+            0.11,
+            0.085,
+            0.012
+          ],
+          [
+            0.39641934397930856,
+            -0.004060257044761052,
+            0.22749999999999998,
+            0.012,
+            0.22,
+            0.055
+          ],
+          [
+            0.39641934397930856,
+            -0.09606025704476105,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.39641934397930856,
+            0.08793974295523894,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.6664193439793086,
+            0.040939742955238945,
+            0.27,
+            0.055,
+            0.07,
+            0.14
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-2596",
+        "surface_text": "AVQ-2590",
+        "marking_yaw_rad": -0.052893231942771096,
+        "light_scale": 0.9764140838437466,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 4,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.5064193439793085,
+          -0.004060257044761052,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.5064193439793085,
+            -0.18406025704476103,
+            0.54
+          ],
+          [
+            0.5064193439793085,
+            0.17593974295523895,
+            0.54
+          ],
+          [
+            0.36641934397930853,
+            -0.004060257044761052,
+            0.52
+          ],
+          [
+            0.6464193439793086,
+            -0.004060257044761052,
+            0.52
+          ],
+          [
+            0.5064193439793085,
+            -0.004060257044761052,
+            0.6
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "capture_config": {
+        "scene_seed": 20267267,
+        "roi_inset_px": 8,
+        "candidate_mode": "fixed",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 1,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.5064193439793085,
+            -0.07704496226083961,
+            0.3077370600706019,
+            0.2,
+            0.012,
+            0.21547412014120387
+          ],
+          [
+            0.5064193439793085,
+            0.0689244481713175,
+            0.3077370600706019,
+            0.2,
+            0.012,
+            0.21547412014120387
+          ],
+          [
+            0.6164193439793085,
+            -0.004060257044761052,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.5015869913903533,
+            -0.004060257044761052,
+            0.43664835538161484,
+            0.11,
+            0.085,
+            0.012
+          ],
+          [
+            0.39641934397930856,
+            -0.004060257044761052,
+            0.22749999999999998,
+            0.012,
+            0.22,
+            0.055
+          ],
+          [
+            0.39641934397930856,
+            -0.09606025704476105,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.39641934397930856,
+            0.08793974295523894,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.6664193439793086,
+            0.040939742955238945,
+            0.27,
+            0.055,
+            0.07,
+            0.14
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-2596",
+        "surface_text": "AVQ-2590",
+        "marking_yaw_rad": -0.052893231942771096,
+        "light_scale": 0.9764140838437466,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 8,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.5064193439793085,
+          -0.004060257044761052,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.5064193,
+            -0.1840603,
+            0.54
+          ],
+          [
+            0.5064193,
+            0.1759397,
+            0.54
+          ],
+          [
+            0.3664193,
+            -0.0040603,
+            0.52
+          ],
+          [
+            0.6464193,
+            -0.0040603,
+            0.52
+          ],
+          [
+            0.5064193,
+            -0.0040603,
+            0.6
+          ],
+          [
+            0.3518827,
+            0.1504764,
+            0.5024551
+          ],
+          [
+            0.3518827,
+            -0.1585969,
+            0.5024551
+          ],
+          [
+            0.3627291,
+            -0.0040603,
+            0.5501446
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "truth": "defective",
+      "difficulty": "tray_hard",
+      "layout_seed": 20267267,
+      "requested_behavior": "REJECT"
+    },
+    {
+      "case_id": "test_006",
+      "part_id": "release_20261213_part_0006",
+      "split": "test",
+      "scenario": "custom",
+      "config": {
+        "scene_seed": 20268276,
+        "roi_inset_px": 8,
+        "candidate_mode": "hemisphere",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 2,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.49617854197688427,
+            -0.06556722956278487,
+            0.3084753996837196,
+            0.2,
+            0.012,
+            0.2169507993674393
+          ],
+          [
+            0.49617854197688427,
+            0.07424935683130178,
+            0.3084753996837196,
+            0.2,
+            0.012,
+            0.2169507993674393
+          ],
+          [
+            0.6061785419768843,
+            0.004341063634258454,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.49264827876566714,
+            0.004341063634258454,
+            0.4459694628324403,
+            0.11,
+            0.085,
+            0.012
+          ],
+          [
+            0.3861785419768843,
+            0.004341063634258454,
+            0.22749999999999998,
+            0.012,
+            0.22,
+            0.055
+          ],
+          [
+            0.3861785419768843,
+            -0.08765893636574154,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.3861785419768843,
+            0.09634106363425846,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.6561785419768843,
+            0.049341063634258456,
+            0.27,
+            0.055,
+            0.07,
+            0.14
+          ],
+          [
+            0.49617854197688427,
+            0.004341063634258454,
+            0.2695,
+            0.21,
+            0.12,
+            0.035
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-1629",
+        "surface_text": "AVQ-1629",
+        "marking_yaw_rad": -0.11486224341363278,
+        "light_scale": 0.852522661479636,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 4,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.49617854197688427,
+          0.004341063634258454,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.49617854197688427,
+            -0.17565893636574154,
+            0.54
+          ],
+          [
+            0.49617854197688427,
+            0.18434106363425845,
+            0.54
+          ],
+          [
+            0.35617854197688426,
+            0.004341063634258454,
+            0.52
+          ],
+          [
+            0.6361785419768843,
+            0.004341063634258454,
+            0.52
+          ],
+          [
+            0.49617854197688427,
+            0.004341063634258454,
+            0.6
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "capture_config": {
+        "scene_seed": 20268276,
+        "roi_inset_px": 8,
+        "candidate_mode": "fixed",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 1,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.49617854197688427,
+            -0.06556722956278487,
+            0.3084753996837196,
+            0.2,
+            0.012,
+            0.2169507993674393
+          ],
+          [
+            0.49617854197688427,
+            0.07424935683130178,
+            0.3084753996837196,
+            0.2,
+            0.012,
+            0.2169507993674393
+          ],
+          [
+            0.6061785419768843,
+            0.004341063634258454,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.49264827876566714,
+            0.004341063634258454,
+            0.4459694628324403,
+            0.11,
+            0.085,
+            0.012
+          ],
+          [
+            0.3861785419768843,
+            0.004341063634258454,
+            0.22749999999999998,
+            0.012,
+            0.22,
+            0.055
+          ],
+          [
+            0.3861785419768843,
+            -0.08765893636574154,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.3861785419768843,
+            0.09634106363425846,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.6561785419768843,
+            0.049341063634258456,
+            0.27,
+            0.055,
+            0.07,
+            0.14
+          ],
+          [
+            0.49617854197688427,
+            0.004341063634258454,
+            0.2695,
+            0.21,
+            0.12,
+            0.035
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-1629",
+        "surface_text": "AVQ-1629",
+        "marking_yaw_rad": -0.11486224341363278,
+        "light_scale": 0.852522661479636,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 8,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.49617854197688427,
+          0.004341063634258454,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.4961785,
+            -0.1756589,
+            0.54
+          ],
+          [
+            0.4961785,
+            0.1843411,
+            0.54
+          ],
+          [
+            0.3561785,
+            0.0043411,
+            0.52
+          ],
+          [
+            0.6361785,
+            0.0043411,
+            0.52
+          ],
+          [
+            0.4961785,
+            0.0043411,
+            0.6
+          ],
+          [
+            0.3416419,
+            0.1588777,
+            0.5024551
+          ],
+          [
+            0.3416419,
+            -0.1501956,
+            0.5024551
+          ],
+          [
+            0.3524883,
+            0.0043411,
+            0.5501446
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "truth": "acceptable",
+      "difficulty": "tray_sealed",
+      "layout_seed": 20268276,
+      "requested_behavior": "ESCALATE"
+    },
+    {
+      "case_id": "test_007",
+      "part_id": "release_20261213_part_0007",
+      "split": "test",
+      "scenario": "custom",
+      "config": {
+        "scene_seed": 20269285,
+        "roi_inset_px": 8,
+        "candidate_mode": "hemisphere",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 2,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.49155594639634576,
+            -0.07271102446819486,
+            0.30871574959177916,
+            0.2,
+            0.012,
+            0.2174314991835583
+          ],
+          [
+            0.49155594639634576,
+            0.0677776640731497,
+            0.30871574959177916,
+            0.2,
+            0.012,
+            0.2174314991835583
+          ],
+          [
+            0.6015559463963458,
+            -0.002466680197522582,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.49745847719932734,
+            -0.002466680197522582,
+            0.4445232753177527,
+            0.11,
+            0.085,
+            0.012
+          ],
+          [
+            0.38155594639634577,
+            -0.002466680197522582,
+            0.22749999999999998,
+            0.012,
+            0.22,
+            0.055
+          ],
+          [
+            0.38155594639634577,
+            -0.09446668019752258,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.38155594639634577,
+            0.08953331980247742,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.6515559463963457,
+            0.04253331980247742,
+            0.27,
+            0.055,
+            0.07,
+            0.14
+          ],
+          [
+            0.49155594639634576,
+            -0.002466680197522582,
+            0.2695,
+            0.21,
+            0.12,
+            0.035
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-3963",
+        "surface_text": "AVQ-3960",
+        "marking_yaw_rad": 0.04136012259499505,
+        "light_scale": 0.7060948147637862,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 4,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.49155594639634576,
+          -0.002466680197522582,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.49155594639634576,
+            -0.18246668019752257,
+            0.54
+          ],
+          [
+            0.49155594639634576,
+            0.1775333198024774,
+            0.54
+          ],
+          [
+            0.35155594639634574,
+            -0.002466680197522582,
+            0.52
+          ],
+          [
+            0.6315559463963457,
+            -0.002466680197522582,
+            0.52
+          ],
+          [
+            0.49155594639634576,
+            -0.002466680197522582,
+            0.6
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "capture_config": {
+        "scene_seed": 20269285,
+        "roi_inset_px": 8,
+        "candidate_mode": "fixed",
+        "candidate_radius_m": 0.34,
+        "sequence_order": [],
+        "min_confirmations": 1,
+        "min_confirmation_translation_m": 0.025,
+        "min_confirmation_parallax_rad": 0.15,
+        "extra_boxes": [
+          [
+            0.49155594639634576,
+            -0.07271102446819486,
+            0.30871574959177916,
+            0.2,
+            0.012,
+            0.2174314991835583
+          ],
+          [
+            0.49155594639634576,
+            0.0677776640731497,
+            0.30871574959177916,
+            0.2,
+            0.012,
+            0.2174314991835583
+          ],
+          [
+            0.6015559463963458,
+            -0.002466680197522582,
+            0.33999999999999997,
+            0.012,
+            0.22,
+            0.28
+          ],
+          [
+            0.49745847719932734,
+            -0.002466680197522582,
+            0.4445232753177527,
+            0.11,
+            0.085,
+            0.012
+          ],
+          [
+            0.38155594639634577,
+            -0.002466680197522582,
+            0.22749999999999998,
+            0.012,
+            0.22,
+            0.055
+          ],
+          [
+            0.38155594639634577,
+            -0.09446668019752258,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.38155594639634577,
+            0.08953331980247742,
+            0.31,
+            0.024,
+            0.028,
+            0.22
+          ],
+          [
+            0.6515559463963457,
+            0.04253331980247742,
+            0.27,
+            0.055,
+            0.07,
+            0.14
+          ],
+          [
+            0.49155594639634576,
+            -0.002466680197522582,
+            0.2695,
+            0.21,
+            0.12,
+            0.035
+          ]
+        ],
+        "selection_policy": "next_best_view",
+        "max_episode_seconds": 140.0,
+        "max_candidate_previews": 8,
+        "min_predicted_visibility": 0.95,
+        "view_visibility_weight": 4.0,
+        "view_resolution_weight": 1.0,
+        "view_duration_weight": 0.08,
+        "view_path_weight": 0.03,
+        "view_novelty_weight": 0.2,
+        "marking_kind": "text",
+        "expected_text": "AVQ-3963",
+        "surface_text": "AVQ-3960",
+        "marking_yaw_rad": 0.04136012259499505,
+        "light_scale": 0.7060948147637862,
+        "expected_id": 7,
+        "marker_dictionary": "DICT_4X4_50",
+        "min_marker_edge_px": 55.0,
+        "min_sharpness": 45.0,
+        "max_views": 8,
+        "image_timeout": 6.0,
+        "world_frame": "world",
+        "optical_frame": "inspection_camera_optical_frame",
+        "camera_topic": "/inspection/camera/image_raw",
+        "camera_info_topic": "/inspection/camera/camera_info",
+        "group_name": "ur_manipulator",
+        "tool_frame": "tool0",
+        "velocity_scale": 0.15,
+        "acceleration_scale": 0.15,
+        "planning_seconds": 8.0,
+        "execution_timeout": 45.0,
+        "position_tolerance": 0.025,
+        "orientation_tolerance": 0.12,
+        "ik_seed_positions": [
+          -0.74,
+          -1.33,
+          0.92,
+          -0.78,
+          -1.18,
+          -0.81
+        ],
+        "target": [
+          0.49155594639634576,
+          -0.002466680197522582,
+          0.242
+        ],
+        "camera_positions": [
+          [
+            0.4915559,
+            -0.1824667,
+            0.54
+          ],
+          [
+            0.4915559,
+            0.1775333,
+            0.54
+          ],
+          [
+            0.3515559,
+            -0.0024667,
+            0.52
+          ],
+          [
+            0.6315559,
+            -0.0024667,
+            0.52
+          ],
+          [
+            0.4915559,
+            -0.0024667,
+            0.6
+          ],
+          [
+            0.3370193,
+            0.1520699,
+            0.5024551
+          ],
+          [
+            0.3370193,
+            -0.1570033,
+            0.5024551
+          ],
+          [
+            0.3478657,
+            -0.0024667,
+            0.5501446
+          ]
+        ],
+        "workspace_min": [
+          -0.8,
+          -0.8,
+          0.1
+        ],
+        "workspace_max": [
+          0.85,
+          0.8,
+          1.0
+        ]
+      },
+      "truth": "defective",
+      "difficulty": "tray_sealed",
+      "layout_seed": 20269285,
+      "requested_behavior": "ESCALATE"
+    }
+  ],
+  "scope": "eight predeclared test scenes; all tray difficulties and both ID classes; same registered font/fixture family",
+  "unobserved_candidate_outcomes": "unknown",
+  "planning_failure_is_negative_label": false,
+  "use_case": "incoming_part_ID_in_transport_tray",
+  "evaluation_stage": "final_frozen_model_holdout",
+  "model_refitting_allowed": false,
+  "outcome_policy": "retain all errors, abstentions and planning failures; no fitting or scene replacement after evaluation"
+}

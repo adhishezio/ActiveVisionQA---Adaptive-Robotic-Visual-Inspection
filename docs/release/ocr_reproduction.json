@@ -1,0 +1,22 @@
+{
+  "scope": "independent regeneration on the same configured development machine; not a second-machine installation",
+  "dataset_seed": 733,
+  "counts": [
+    80,
+    20,
+    20
+  ],
+  "training_seed": 991,
+  "opencv": "4.6.0",
+  "artifacts": {
+    "svm.yml": {
+      "original_sha256": "23cf9f1d5deedbaf0b5f57bff2f2d36475c9a9e255384541c1ca7818fb80fdee",
+      "regenerated_sha256": "23cf9f1d5deedbaf0b5f57bff2f2d36475c9a9e255384541c1ca7818fb80fdee"
+    },
+    "references.npy": {
+      "original_sha256": "1b43818fe37ecf11c5fc2089f5fd398fe07bab98926dd6c4c4a2b2887732daf3",
+      "regenerated_sha256": "1b43818fe37ecf11c5fc2089f5fd398fe07bab98926dd6c4c4a2b2887732daf3"
+    }
+  },
+  "all_model_artifacts_identical": true
+}

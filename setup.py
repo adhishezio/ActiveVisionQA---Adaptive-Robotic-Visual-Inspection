@@ -11,7 +11,7 @@ for folder in ("launch", "config", "urdf", "models"):
             data_files.append((str(Path("share/activevisionqa") / path.parent), [str(path)]))
 
 setup(
-    name="activevisionqa", version="0.2.0", packages=find_packages(exclude=["tests"]),
+    name="activevisionqa", version="0.3.0", packages=find_packages(exclude=["tests"]),
     package_data={"activevisionqa": ["web/*.html", "web/*.css", "web/*.js"]},
     data_files=data_files, install_requires=["setuptools"], zip_safe=False,
     maintainer="ActiveVisionQA contributors", maintainer_email="maintainer@example.invalid",

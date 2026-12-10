@@ -1,0 +1,60 @@
+{
+  "scope": "actual local Gazebo/MoveIt dashboard recording, no hardware",
+  "complete": true,
+  "episodes": [
+    {
+      "scenario": "tray_hard",
+      "wrong_part": false,
+      "expected": "ACCEPT",
+      "result": {
+        "outcome": "ACCEPT",
+        "reason": "independent_views_agree",
+        "views": 3,
+        "motion_attempts": 3,
+        "elapsed_seconds": 20.15129327700015,
+        "backend": "gazebo_moveit"
+      },
+      "run_id": "inspection_20261210T191811Z_7ee2de86",
+      "barriers": 8,
+      "camera_stream_advanced": true,
+      "report_available": true
+    },
+    {
+      "scenario": "tray_hard",
+      "wrong_part": true,
+      "expected": "REJECT",
+      "result": {
+        "outcome": "REJECT",
+        "reason": "independent_views_agree",
+        "views": 3,
+        "motion_attempts": 3,
+        "elapsed_seconds": 21.019989381000414,
+        "backend": "gazebo_moveit"
+      },
+      "run_id": "inspection_20261210T191846Z_0b42b392",
+      "barriers": 8,
+      "camera_stream_advanced": true,
+      "report_available": true
+    },
+    {
+      "scenario": "tray_sealed",
+      "wrong_part": false,
+      "expected": "ESCALATE",
+      "result": {
+        "outcome": "ESCALATE",
+        "reason": "no_feasible_informative_view",
+        "views": 1,
+        "motion_attempts": 1,
+        "elapsed_seconds": 7.118030846999318,
+        "backend": "gazebo_moveit"
+      },
+      "run_id": "inspection_20261210T191923Z_4b234d16",
+      "barriers": 9,
+      "camera_stream_advanced": true,
+      "report_available": true
+    }
+  ],
+  "browser_errors": [],
+  "recording_seconds": 95.87127622699882,
+  "video": "demo.webm"
+}

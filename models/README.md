@@ -27,6 +27,13 @@ both models tied the geometric controller: two correct definitive decisions
 and one expected sealed-case escalation per three cases. There is no measured
 neural advantage over geometry or improvement from retraining in these tasks.
 
+The final frozen-model evaluation added eight fresh tray layouts and 24 robot
+episodes without refitting. Geometry and this model each made six correct
+definitive decisions and escalated both sealed cases; the overhead-first
+sequence made two decisions and escalated six. There were 0/4 false accepts
+and 0/4 false rejects per policy. These small same-family groups still show
+no neural decision advantage. See [final results](../docs/RELEASE.md).
+
 The ranker requires the registered tray perception profile with an eight-pixel
 ROI inset. The dashboard prevents applying it to the original diagnostics;
 the robot backend falls back to geometry when that profile is incompatible.

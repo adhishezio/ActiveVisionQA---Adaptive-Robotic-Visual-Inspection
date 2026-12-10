@@ -6,7 +6,8 @@ cd "$project_dir"
 for script in scripts/*.sh; do
   bash -n "$script"
 done
-python3 -m compileall -q activevisionqa tests launch scripts/check_dashboard.py
+python3 -m compileall -q activevisionqa tests launch scripts/check_dashboard.py scripts/record_demo.py
 bash scripts/test.sh
 bash scripts/build.sh
-echo 'Local code/build checks passed. Review recorded simulator and browser results before release.'
+python3 -m activevisionqa.release_audit
+echo 'Code/build checks and recorded simulation release evidence passed.'
