@@ -87,3 +87,14 @@ def test_manifest_cannot_reference_files_outside_project(evidence):
     save()
     with pytest.raises(ValueError,match='Invalid release path'):
         verify_release(root,root/'manifest.json')
+
+
+def test_python_package_version_must_match_the_release(evidence):
+    root,manifest,save = evidence
+    manifest['version']='0.2.0'
+    path=root/'package.xml'
+    path.write_text('<package><version>0.2.0</version></package>')
+    manifest['files_sha256'][path.name]=hashlib.sha256(path.read_bytes()).hexdigest()
+    save()
+    with pytest.raises(ValueError,match='Package/release version mismatch'):
+        verify_release(root,root/'manifest.json')

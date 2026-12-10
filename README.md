@@ -118,7 +118,7 @@ The final 0.3.0 evaluation ran three policies on eight fresh held-out layouts
 (24 robot episodes). Geometry and learned selection each resolved all six
 observable cases and escalated both sealed cases; the fixed sequence resolved
 two cases and escalated six. All episode audits passed. Learned ranking tied
-geometry on decisions. The local suite now has 169 passing tests.
+geometry on decisions. The local suite now has 170 passing tests.
 [Final results, walkthrough and scope](docs/RELEASE.md).
 
 The earlier 10 December tray comparison ran five policies on three held-out layouts

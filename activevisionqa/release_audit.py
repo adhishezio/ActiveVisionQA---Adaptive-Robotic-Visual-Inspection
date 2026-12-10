@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from . import __version__
+
 
 def verify_release(root: Path, manifest_path: Path) -> dict:
     """Fail on changed files, incomplete trials or incorrect definitive decisions.
@@ -33,7 +35,8 @@ def verify_release(root: Path, manifest_path: Path) -> dict:
 
     plan, protocol, comparison, demo, model = [read(key) for key in
         ('plan','protocol','comparison','demo','model')]
-    if ET.parse(root/'package.xml').findtext('version') != manifest['version']:
+    if (__version__ != manifest['version']
+            or ET.parse(root/'package.xml').findtext('version') != manifest['version']):
         raise ValueError('Package/release version mismatch')
     if protocol['plan_sha256'] != files[manifest['plan']] or protocol['model_sha256'] != files[manifest['model']]:
         raise ValueError('Evaluation differs from the frozen plan/model')
